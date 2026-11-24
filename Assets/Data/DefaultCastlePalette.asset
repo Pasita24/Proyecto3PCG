@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b386acbde29b4e7468b56cdeef70d8f3, type: 3}
+  m_Name: DefaultCastlePalette
+  m_EditorClassIdentifier: Assembly-CSharp::CastlePCG.TilePaletteSO
+  tiles:
+  - id: 0
+    tileName: Vacio
+    prefab: {fileID: 0}
+    editorColor: {r: 0.1752052, g: 0.6698113, b: 0, a: 0}
+    isEmpty: 0
+    providesSupport: 0
+    isWalkable: 0
+    isDefensiveStructure: 0
+    isEntrance: 0
+  - id: 1
+    tileName: Muro
+    prefab: {fileID: 2878577568994139360, guid: cbf8a34cb8417a04787b3f2ef4ce3a4a, type: 3}
+    editorColor: {r: 0.31132078, g: 0.31132078, b: 0.31132078, a: 0}
+    isEmpty: 0
+    providesSupport: 1
+    isWalkable: 0
+    isDefensiveStructure: 1
+    isEntrance: 0
+  - id: 2
+    tileName: Torre
+    prefab: {fileID: 1928976821434888139, guid: 883f5c17dfd6a8f4182f7e183671638b, type: 3}
+    editorColor: {r: 0.2830189, g: 0.2830189, b: 0.2830189, a: 0}
+    isEmpty: 0
+    providesSupport: 1
+    isWalkable: 0
+    isDefensiveStructure: 1
+    isEntrance: 0
+  - id: 3
+    tileName: Suelo
+    prefab: {fileID: 2101542562816914483, guid: d76c02e5d0bd03e43a0a8101f1356e33, type: 3}
+    editorColor: {r: 0.7075472, g: 0.58663356, b: 0, a: 0}
+    isEmpty: 0
+    providesSupport: 1
+    isWalkable: 1
+    isDefensiveStructure: 0
+    isEntrance: 0
+  - id: 4
+    tileName: Puerta
+    prefab: {fileID: 4277835893459248351, guid: 9b837d88b7b93fc49a2889ee1ffe9679, type: 3}
+    editorColor: {r: 0.5283019, g: 0.3131995, b: 0, a: 0}
+    isEmpty: 0
+    providesSupport: 1
+    isWalkable: 1
+    isDefensiveStructure: 0
+    isEntrance: 1
+  - id: 5
+    tileName: Foso
+    prefab: {fileID: 6643608060493862776, guid: 83936f36c67284042b4e4c66e2554d1a, type: 3}
+    editorColor: {r: 0, g: 0.5445421, b: 0.6415094, a: 0}
+    isEmpty: 0
+    providesSupport: 1
+    isWalkable: 0
+    isDefensiveStructure: 0
+    isEntrance: 0
