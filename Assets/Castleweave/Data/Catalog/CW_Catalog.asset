@@ -1,0 +1,1036 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a2494952337afb4a8c472e5cc51e5d2, type: 3}
+  m_Name: CW_Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::Castleweave.CWCatalog
+  horizontalCellSize: 4
+  floorHeight: 3
+  modules:
+  - id: SM_Wall_Straight
+    category: Architecture
+    family: Wall
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Wall_Straight.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 5370518094529874291, guid: 93519db1dbc45bc4abb5c72e833d311f, type: 3}
+    dimensions: {x: 4, y: 3.43, z: 0.575}
+    boundsMin: {x: -2, y: 0, z: -0.2875}
+    boundsMax: {x: 2, y: 3.43, z: 0.2875}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: WALL
+      S: OPEN
+      W: WALL
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    - M_Stone_01
+    tags:
+    - masonry
+    - curtain
+    - straight
+    uncrownedMeshes:
+    - {fileID: 4300000, guid: d7a51297e3bcfad46ae343ddd6c12d27, type: 2}
+    triangles: 1276
+  - id: SM_Wall_Corner
+    category: Architecture
+    family: Wall
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Wall_Corner.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 775167753276656369, guid: 231c5db5d5811214cbdcf9bf577040c3, type: 3}
+    dimensions: {x: 2.2875, y: 3.43, z: 2.2875}
+    boundsMin: {x: -0.2875, y: 0, z: -0.2875}
+    boundsMax: {x: 2, y: 3.43, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: WALL
+      E: WALL
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    - M_Stone_01
+    tags:
+    - masonry
+    - curtain
+    - corner
+    uncrownedMeshes:
+    - {fileID: 4300000, guid: 0fa17ea4dad2b6142a32cb938b5e8d61, type: 2}
+    triangles: 1276
+  - id: SM_Wall_End
+    category: Architecture
+    family: Wall
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Wall_End.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 3203864599847959709, guid: 3ad596d2d4c64d249b458256a645e49d, type: 3}
+    dimensions: {x: 2.25, y: 3.43, z: 0.575}
+    boundsMin: {x: -2, y: 0, z: -0.2875}
+    boundsMax: {x: 0.25, y: 3.43, z: 0.2875}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: WALL
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    - M_Stone_01
+    tags:
+    - masonry
+    - curtain
+    - end
+    uncrownedMeshes:
+    - {fileID: 4300000, guid: 58645d945c1250743aa087c57a29afee, type: 2}
+    triangles: 644
+  - id: SM_Wall_TJunction
+    category: Architecture
+    family: Wall
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Wall_TJunction.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 7904651094904819876, guid: 280703cd16b211542b76f8b6733ea5dd, type: 3}
+    dimensions: {x: 4, y: 3.43, z: 2.2875}
+    boundsMin: {x: -2, y: 0, z: -0.2875}
+    boundsMax: {x: 2, y: 3.43, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: WALL
+      E: WALL
+      S: OPEN
+      W: WALL
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    - M_Stone_01
+    tags:
+    - masonry
+    - curtain
+    - tjunction
+    uncrownedMeshes:
+    - {fileID: 4300000, guid: ef0387f7a1820c04eaef00b6ed698a94, type: 2}
+    triangles: 1908
+  - id: SM_Wall_CrossJunction
+    category: Architecture
+    family: Wall
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Wall_CrossJunction.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 8354215898649587037, guid: 37a5779db3154fb40a2b8d41a1c1e159, type: 3}
+    dimensions: {x: 4, y: 3.43, z: 4}
+    boundsMin: {x: -2, y: 0, z: -2}
+    boundsMax: {x: 2, y: 3.43, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: WALL
+      E: WALL
+      S: WALL
+      W: WALL
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    - M_Stone_01
+    tags:
+    - masonry
+    - curtain
+    - crossjunction
+    uncrownedMeshes:
+    - {fileID: 4300000, guid: 51663dc4055513a4eb1ac22f3b7a784a, type: 2}
+    triangles: 2540
+  - id: SM_Wall_Arch
+    category: Architecture
+    family: Wall
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Wall_Arch.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 7447431943602516600, guid: 805239c9aa7fc494e81ddeab2bba3011, type: 3}
+    dimensions: {x: 4, y: 3.43, z: 0.608}
+    boundsMin: {x: -2, y: 0, z: -0.304}
+    boundsMax: {x: 2, y: 3.43, z: 0.304}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: WALL
+      S: OPEN
+      W: WALL
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    tags:
+    - masonry
+    - curtain
+    - arch
+    uncrownedMeshes:
+    - {fileID: 4300000, guid: c57105ecbe8f323469779adff785c9fe, type: 2}
+    triangles: 1472
+  - id: SM_Wall_Window
+    category: Architecture
+    family: Wall
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Wall_Window.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 5369876401475124606, guid: 32e72124f377bc748bca322cdad9673e, type: 3}
+    dimensions: {x: 4, y: 3.43, z: 0.746}
+    boundsMin: {x: -2, y: 0, z: -0.373}
+    boundsMax: {x: 2, y: 3.43, z: 0.373}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: WALL
+      S: OPEN
+      W: WALL
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    tags:
+    - masonry
+    - curtain
+    - window
+    uncrownedMeshes:
+    - {fileID: 4300000, guid: 91c39f84d0af79e4a82c698213186d0f, type: 2}
+    triangles: 1904
+  - id: SM_Tower_Round_Base
+    category: Architecture
+    family: Tower
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Tower_Round_Base.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1795155123844682796, guid: ce3d43ff686773b4ebb459405813d2cc, type: 3}
+    dimensions: {x: 4, y: 3, z: 4}
+    boundsMin: {x: -2, y: 0, z: -2}
+    boundsMax: {x: 2, y: 3, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: WALL
+      E: WALL
+      S: WALL
+      W: WALL
+    vertical:
+      down: OPEN
+      up: STACK_ROUND
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    tags:
+    - masonry
+    - round
+    - base
+    uncrownedMeshes: []
+    triangles: 1004
+  - id: SM_Tower_Round_Middle
+    category: Architecture
+    family: Tower
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Tower_Round_Middle.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 5641101497227847959, guid: 1c4b6c6365a146e4aa6860099e3dba3f, type: 3}
+    dimensions: {x: 4, y: 3, z: 4}
+    boundsMin: {x: -2, y: 0, z: -2}
+    boundsMax: {x: 2, y: 3, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_ROUND
+      up: STACK_ROUND
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Glass
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone
+    - M_Wood_02
+    - M_Stone_05
+    tags:
+    - masonry
+    - round
+    - middle
+    uncrownedMeshes: []
+    triangles: 2636
+  - id: SM_Tower_Round_Battlement
+    category: Architecture
+    family: Tower
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Tower_Round_Battlement.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 7941415819407895446, guid: a962a7e527b804c4d8b6fdcc0330783c, type: 3}
+    dimensions: {x: 4, y: 1.17, z: 4}
+    boundsMin: {x: -2, y: 0, z: -2}
+    boundsMax: {x: 2, y: 1.17, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_ROUND
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone
+    - M_Stone_03
+    tags:
+    - masonry
+    - round
+    - battlement
+    uncrownedMeshes: []
+    triangles: 996
+  - id: SM_Roof_Cone
+    category: Architecture
+    family: Roof
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Roof_Cone.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1902480196741618877, guid: 7843f2a263100e44da18803b970dff8d, type: 3}
+    dimensions: {x: 4.512, y: 3.53, z: 4.51192}
+    boundsMin: {x: -2.256, y: 0, z: -2.25596}
+    boundsMax: {x: 2.256, y: 3.53, z: 2.25596}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_ROUND
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Roof_02
+    - M_Roof
+    - M_Roof_03
+    - M_Roof_01
+    - M_Roof_05
+    - M_Roof_04
+    - M_Metal_01
+    tags:
+    - terracotta
+    - round
+    uncrownedMeshes: []
+    triangles: 1194
+  - id: SM_Tower_Square_Base
+    category: Architecture
+    family: Tower
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Tower_Square_Base.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 5116301356458385372, guid: ebd8837a135806145b0d6d08dfd6e9eb, type: 3}
+    dimensions: {x: 4, y: 3, z: 4}
+    boundsMin: {x: -2, y: 0, z: -2}
+    boundsMax: {x: 2, y: 3, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: WALL
+      E: WALL
+      S: WALL
+      W: WALL
+    vertical:
+      down: OPEN
+      up: STACK_SQUARE
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone
+    - M_Stone_05
+    tags:
+    - masonry
+    - square
+    - base
+    uncrownedMeshes: []
+    triangles: 844
+  - id: SM_Tower_Square_Middle
+    category: Architecture
+    family: Tower
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Tower_Square_Middle.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1884239140310856800, guid: a4b847529b80f964786fa388382127a1, type: 3}
+    dimensions: {x: 4, y: 3, z: 4}
+    boundsMin: {x: -2, y: 0, z: -2}
+    boundsMax: {x: 2, y: 3, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_SQUARE
+      up: STACK_SQUARE
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Glass
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone
+    - M_Wood_02
+    - M_Stone_05
+    tags:
+    - masonry
+    - square
+    - middle
+    uncrownedMeshes: []
+    triangles: 2396
+  - id: SM_Tower_Square_Battlement
+    category: Architecture
+    family: Tower
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Tower_Square_Battlement.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1174930299904121833, guid: a3faf3ac3b883b8489e044251e4e94a6, type: 3}
+    dimensions: {x: 4, y: 1.17, z: 4}
+    boundsMin: {x: -2, y: 0, z: -2}
+    boundsMax: {x: 2, y: 1.17, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_SQUARE
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone
+    - M_Stone_03
+    tags:
+    - masonry
+    - square
+    - battlement
+    uncrownedMeshes: []
+    triangles: 796
+  - id: SM_Roof_Pyramid
+    category: Architecture
+    family: Roof
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Roof_Pyramid.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 2443534886326182543, guid: 4d38b60550e39a1448e6a313a6780b86, type: 3}
+    dimensions: {x: 4.43, y: 3.08, z: 4.43}
+    boundsMin: {x: -2.215, y: 0, z: -2.215}
+    boundsMax: {x: 2.215, y: 3.08, z: 2.215}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_SQUARE
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Roof_02
+    - M_Roof_05
+    - M_Roof
+    - M_Roof_01
+    - M_Roof_03
+    - M_Roof_04
+    - M_Metal_01
+    tags:
+    - terracotta
+    - square
+    uncrownedMeshes: []
+    triangles: 880
+  - id: SM_Building_Base
+    category: Architecture
+    family: Building
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Building_Base.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 5182618412469193007, guid: 148885dca1f80974886bfe656ff0ebb0, type: 3}
+    dimensions: {x: 3.87, y: 3, z: 3.87}
+    boundsMin: {x: -1.935, y: 0, z: -1.935}
+    boundsMax: {x: 1.935, y: 3, z: 1.935}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: STACK_BUILDING
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_03
+    - M_Stone_01
+    - M_Wood_02
+    - M_Wood_01
+    - M_Stone_04
+    - M_Stone
+    - M_Stone_02
+    tags:
+    - timber
+    - storey
+    uncrownedMeshes: []
+    triangles: 3340
+  - id: SM_Building_Upper
+    category: Architecture
+    family: Building
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Building_Upper.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 8579730165438310518, guid: 32abc7d7ffdc2804490cbd3b148697b4, type: 3}
+    dimensions: {x: 3.9, y: 3, z: 3.9}
+    boundsMin: {x: -1.95, y: 0, z: -1.95}
+    boundsMax: {x: 1.95, y: 3, z: 1.95}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_BUILDING
+      up: STACK_BUILDING
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_03
+    - M_Wood_02
+    - M_Wood_01
+    - M_Glass_01
+    - M_Stone_01
+    - M_Stone_04
+    - M_Stone
+    tags:
+    - timber
+    - storey
+    uncrownedMeshes: []
+    triangles: 4284
+  - id: SM_Roof_Gable
+    category: Architecture
+    family: Roof
+    fbx: Assets/Castleweave/Art/Models/Architecture/SM_Roof_Gable.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1237629590216624764, guid: b291b5fb53067e146b782b798695c345, type: 3}
+    dimensions: {x: 3.97, y: 2.155, z: 3.986}
+    boundsMin: {x: -1.985, y: 0, z: -1.993}
+    boundsMax: {x: 1.985, y: 2.155, z: 1.993}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: STACK_BUILDING
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Roof_02
+    - M_Wood_02
+    - M_Wood_01
+    - M_Roof_01
+    - M_Roof
+    - M_Roof_05
+    - M_Roof_04
+    - M_Roof_03
+    tags:
+    - terracotta
+    - gable
+    uncrownedMeshes: []
+    triangles: 1076
+  - id: SM_Terrain_StonePath
+    category: Terrain
+    family: Path
+    fbx: Assets/Castleweave/Art/Models/Terrain/SM_Terrain_StonePath.fbx
+    pivotAnchor: surface_center
+    prefab: {fileID: 1570363740025770404, guid: 4f41ddc93149cb846bc41e56090a93fc, type: 3}
+    dimensions: {x: 4, y: 0.265, z: 4}
+    boundsMin: {x: -2, y: -0.22, z: -2}
+    boundsMax: {x: 2, y: 0.045, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: PATH
+      E: OPEN
+      S: PATH
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Grass
+    - M_Path_01
+    - M_Path_03
+    - M_Path_02
+    - M_Path_04
+    - M_Path
+    tags:
+    - paving
+    - ground
+    uncrownedMeshes: []
+    triangles: 1396
+  - id: SM_Terrain_Grass
+    category: Terrain
+    family: Ground
+    fbx: Assets/Castleweave/Art/Models/Terrain/SM_Terrain_Grass.fbx
+    pivotAnchor: surface_center
+    prefab: {fileID: 4011780596702091672, guid: 91bac342b4645f4458fec5cbde1d5022, type: 3}
+    dimensions: {x: 4, y: 0.24393, z: 4}
+    boundsMin: {x: -2, y: -0.22, z: -2}
+    boundsMax: {x: 2, y: 0.02393, z: 2}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Grass
+    - M_Grass_01
+    - M_Grass_02
+    - M_Grass_03
+    tags:
+    - grass
+    - ground
+    uncrownedMeshes: []
+    triangles: 272
+  - id: SM_Prop_WoodDoor
+    category: Props
+    family: Decoration
+    fbx: Assets/Castleweave/Art/Models/Props/SM_Prop_WoodDoor.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1766984414580504888, guid: 7b903342314c5b64fac99ca2de851908, type: 3}
+    dimensions: {x: 1.4, y: 2.21119, z: 0.32482}
+    boundsMin: {x: -0.7, y: 0, z: -0.23482}
+    boundsMax: {x: 0.7, y: 2.21119, z: 0.09}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Wood_01
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone_04
+    - M_Stone
+    - M_Wood_02
+    - M_Wood
+    - M_Metal
+    - M_Metal_02
+    tags:
+    - facade
+    - wooddoor
+    uncrownedMeshes: []
+    triangles: 600
+  - id: SM_Prop_ArchWindow
+    category: Props
+    family: Decoration
+    fbx: Assets/Castleweave/Art/Models/Props/SM_Prop_ArchWindow.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1198673915193297827, guid: 7fb30abbc519c1e46aad7feb48a01788, type: 3}
+    dimensions: {x: 0.94, y: 1.10408, z: 0.27}
+    boundsMin: {x: -0.47, y: 0, z: -0.18}
+    boundsMax: {x: 0.47, y: 1.10408, z: 0.09}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Glass
+    - M_Stone_01
+    - M_Stone_03
+    - M_Stone_04
+    - M_Stone
+    - M_Wood_02
+    - M_Wood
+    tags:
+    - facade
+    - archwindow
+    uncrownedMeshes: []
+    triangles: 492
+  - id: SM_Prop_RoundWindow
+    category: Props
+    family: Decoration
+    fbx: Assets/Castleweave/Art/Models/Props/SM_Prop_RoundWindow.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 5721756981139292497, guid: bb15cd2e6666bdf499edd4e5bf137088, type: 3}
+    dimensions: {x: 1.02, y: 1.02, z: 0.194}
+    boundsMin: {x: -0.51, y: 0, z: -0.13}
+    boundsMax: {x: 0.51, y: 1.02, z: 0.064}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Glass_01
+    - M_Stone_03
+    - M_Wood_02
+    tags:
+    - facade
+    - roundwindow
+    uncrownedMeshes: []
+    triangles: 212
+  - id: SM_Prop_Balcony
+    category: Props
+    family: Decoration
+    fbx: Assets/Castleweave/Art/Models/Props/SM_Prop_Balcony.fbx
+    pivotAnchor: attachment
+    prefab: {fileID: 3934214581589262470, guid: 3e7c83d0d34ce5440be6fd57e9b0ffc4, type: 3}
+    dimensions: {x: 1.87, y: 1.14002, z: 0.9854}
+    boundsMin: {x: -0.935, y: -0.07902, z: -0.94}
+    boundsMax: {x: 0.935, y: 1.061, z: 0.0454}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Wood
+    - M_Wood_01
+    - M_Wood_02
+    tags:
+    - facade
+    - balcony
+    uncrownedMeshes: []
+    triangles: 500
+  - id: SM_Prop_Chimney
+    category: Props
+    family: Decoration
+    fbx: Assets/Castleweave/Art/Models/Props/SM_Prop_Chimney.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 8163665965415421505, guid: ba2ffa9ecf2111d45baf26c9ebe5239f, type: 3}
+    dimensions: {x: 0.69, y: 1.48, z: 0.5965}
+    boundsMin: {x: -0.345, y: 0, z: -0.304}
+    boundsMax: {x: 0.345, y: 1.48, z: 0.2925}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_04
+    - M_Stone
+    - M_Stone_01
+    - M_Stone_02
+    - M_Stone_03
+    - M_Stone_05
+    tags:
+    - facade
+    - chimney
+    uncrownedMeshes: []
+    triangles: 424
+  - id: SM_Prop_Banner
+    category: Props
+    family: Decoration
+    fbx: Assets/Castleweave/Art/Models/Props/SM_Prop_Banner.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 6963245484008905061, guid: d6889b04116cf714a99e05ada0fa5623, type: 3}
+    dimensions: {x: 1.19952, y: 1.79575, z: 0.11626}
+    boundsMin: {x: -0.59506, y: 0, z: -0.0602}
+    boundsMax: {x: 0.60446, y: 1.79575, z: 0.05607}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Wood_02
+    - M_Metal_02
+    - M_Roof_02
+    - M_Roof_01
+    tags:
+    - facade
+    - banner
+    uncrownedMeshes: []
+    triangles: 108
+  - id: SM_Prop_Lantern
+    category: Props
+    family: Decoration
+    fbx: Assets/Castleweave/Art/Models/Props/SM_Prop_Lantern.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 4673813351391851060, guid: a098bfedf82ba1c40ae398f15a7038ac, type: 3}
+    dimensions: {x: 0.5, y: 1.02, z: 0.43301}
+    boundsMin: {x: -0.25, y: 0, z: -0.21651}
+    boundsMax: {x: 0.25, y: 1.02, z: 0.21651}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Metal
+    - M_Glass_02
+    tags:
+    - facade
+    - lantern
+    uncrownedMeshes: []
+    triangles: 216
+  - id: SM_Nature_TreeBroad
+    category: Nature
+    family: Nature
+    fbx: Assets/Castleweave/Art/Models/Nature/SM_Nature_TreeBroad.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 98695699416741436, guid: b1aaf883fd3c3b249b605e9efc9d61a2, type: 3}
+    dimensions: {x: 4.04956, y: 4.80532, z: 3.9818}
+    boundsMin: {x: -1.95742, y: 0, z: -1.84063}
+    boundsMax: {x: 2.09214, y: 4.80532, z: 2.14118}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Wood_01
+    - M_Leaves_02
+    - M_Leaves_01
+    - M_Leaves_04
+    - M_Leaves
+    - M_Leaves_03
+    tags:
+    - landscape
+    - treebroad
+    uncrownedMeshes: []
+    triangles: 740
+  - id: SM_Nature_TreeTall
+    category: Nature
+    family: Nature
+    fbx: Assets/Castleweave/Art/Models/Nature/SM_Nature_TreeTall.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 6655862645511121566, guid: e22cef6ba86de44469880cd64c27a80f, type: 3}
+    dimensions: {x: 2.89026, y: 5.80532, z: 2.87679}
+    boundsMin: {x: -1.39085, y: 0, z: -1.36908}
+    boundsMax: {x: 1.49942, y: 5.80532, z: 1.50771}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Wood_01
+    - M_Leaves_02
+    - M_Leaves_01
+    - M_Leaves_04
+    - M_Leaves
+    - M_Leaves_03
+    tags:
+    - landscape
+    - treetall
+    uncrownedMeshes: []
+    triangles: 740
+  - id: SM_Nature_Bush
+    category: Nature
+    family: Nature
+    fbx: Assets/Castleweave/Art/Models/Nature/SM_Nature_Bush.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 1848030245595783723, guid: 76e7815f829a52743aadfe4a5307b2ff, type: 3}
+    dimensions: {x: 2.0535, y: 1.13362, z: 1.49678}
+    boundsMin: {x: -1.03609, y: -0.04218, z: -0.75165}
+    boundsMax: {x: 1.01741, y: 1.09144, z: 0.74514}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Leaves_02
+    - M_Leaves_01
+    - M_Leaves_04
+    - M_Leaves
+    tags:
+    - landscape
+    - bush
+    uncrownedMeshes: []
+    triangles: 320
+  - id: SM_Nature_Rocks
+    category: Nature
+    family: Nature
+    fbx: Assets/Castleweave/Art/Models/Nature/SM_Nature_Rocks.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 2526785772245698511, guid: 04d795b1f1bf3194380e151bb430bace, type: 3}
+    dimensions: {x: 1.94413, y: 1.13362, z: 1.35337}
+    boundsMin: {x: -0.95281, y: -0.04218, z: -0.69619}
+    boundsMax: {x: 0.99132, y: 1.09144, z: 0.65718}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Stone_02
+    - M_Stone_01
+    - M_Stone_04
+    - M_Stone
+    tags:
+    - landscape
+    - rocks
+    uncrownedMeshes: []
+    triangles: 80
+  - id: SM_Nature_FlowersGrass
+    category: Nature
+    family: Nature
+    fbx: Assets/Castleweave/Art/Models/Nature/SM_Nature_FlowersGrass.fbx
+    pivotAnchor: base_center
+    prefab: {fileID: 5097484286104673038, guid: c35c8fd41964b8c42939e89def54be7b, type: 3}
+    dimensions: {x: 0.92481, y: 0.43743, z: 1.01228}
+    boundsMin: {x: -0.3984, y: -0.00822, z: -0.50703}
+    boundsMax: {x: 0.52641, y: 0.42922, z: 0.50525}
+    pivot: {x: 0, y: 0, z: 0}
+    footprint: {x: 1, y: 1}
+    lateral:
+      N: OPEN
+      E: OPEN
+      S: OPEN
+      W: OPEN
+    vertical:
+      down: OPEN
+      up: OPEN
+    rotations: 000000005a000000b40000000e010000
+    materials:
+    - M_Leaves_01
+    - M_Flowers
+    - M_Leaves_02
+    - M_Flowers_02
+    tags:
+    - landscape
+    - flowersgrass
+    uncrownedMeshes: []
+    triangles: 1152

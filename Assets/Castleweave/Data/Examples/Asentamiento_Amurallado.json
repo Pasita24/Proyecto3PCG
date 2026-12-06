@@ -1,0 +1,1248 @@
+{
+  "id": "Asentamiento_Amurallado",
+  "width": 7,
+  "depth": 6,
+  "cell_m": 4,
+  "row_zero": "N",
+  "column_zero": "W",
+  "origin": "grid_center",
+  "rotation": "positive around Blender +Z",
+  "layers": {
+    "Ground": [
+      [
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_StonePath",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_StonePath",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_StonePath",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_StonePath",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_StonePath",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Terrain_Grass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ]
+    ],
+    "Architecture": [
+      [
+        [
+          {
+            "id": "SM_Tower_Square_Base",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Window",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Window",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Tower_Round_Base",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Building_Base",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Building_Base",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Building_Base",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Wall_Window",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Wall_Window",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Building_Base",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Building_Base",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": "SM_Tower_Round_Base",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Arch",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Wall_Straight",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Tower_Square_Base",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ]
+    ],
+    "Upper": [
+      [
+        [
+          {
+            "id": "SM_Tower_Square_Middle",
+            "rotation_deg": 0,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Tower_Round_Middle",
+            "rotation_deg": 0,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [],
+        [
+          {
+            "id": "SM_Building_Upper",
+            "rotation_deg": 0,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Building_Upper",
+            "rotation_deg": 0,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Building_Upper",
+            "rotation_deg": 90,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        []
+      ],
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [
+          {
+            "id": "SM_Tower_Round_Middle",
+            "rotation_deg": 0,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Tower_Square_Middle",
+            "rotation_deg": 0,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ]
+    ],
+    "Crown": [
+      [
+        [
+          {
+            "id": "SM_Roof_Pyramid",
+            "rotation_deg": 0,
+            "z_m": 6,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Roof_Cone",
+            "rotation_deg": 0,
+            "z_m": 6,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      [
+        [],
+        [
+          {
+            "id": "SM_Roof_Gable",
+            "rotation_deg": 0,
+            "z_m": 6,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Roof_Gable",
+            "rotation_deg": 0,
+            "z_m": 6,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Roof_Gable",
+            "rotation_deg": 90,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        []
+      ],
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Roof_Gable",
+            "rotation_deg": 90,
+            "z_m": 6,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        []
+      ],
+      [
+        [],
+        [
+          {
+            "id": "SM_Roof_Gable",
+            "rotation_deg": 0,
+            "z_m": 3,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [
+          {
+            "id": "SM_Tower_Round_Battlement",
+            "rotation_deg": 0,
+            "z_m": 6,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Tower_Square_Battlement",
+            "rotation_deg": 0,
+            "z_m": 6,
+            "offset_xy_m": [
+              0,
+              0
+            ]
+          }
+        ]
+      ]
+    ],
+    "Detail": [
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      [
+        [],
+        [
+          {
+            "id": "SM_Nature_TreeTall",
+            "rotation_deg": 270,
+            "z_m": 0,
+            "offset_xy_m": [
+              -0.27,
+              0.36
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Nature_FlowersGrass",
+            "rotation_deg": 0,
+            "z_m": 0,
+            "offset_xy_m": [
+              0.52,
+              -0.52
+            ]
+          }
+        ],
+        [],
+        [
+          {
+            "id": "SM_Nature_Rocks",
+            "rotation_deg": 180,
+            "z_m": 0,
+            "offset_xy_m": [
+              0.54,
+              -0.7
+            ]
+          }
+        ],
+        [],
+        []
+      ],
+      [
+        [
+          {
+            "id": "SM_Nature_Bush",
+            "rotation_deg": 90,
+            "z_m": 0,
+            "offset_xy_m": [
+              1.12,
+              -0.91
+            ]
+          }
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Nature_TreeBroad",
+            "rotation_deg": 180,
+            "z_m": 0,
+            "offset_xy_m": [
+              0.36,
+              0.34
+            ]
+          },
+          {
+            "id": "SM_Nature_Bush",
+            "rotation_deg": 180,
+            "z_m": 0,
+            "offset_xy_m": [
+              -0.56,
+              -0.77
+            ]
+          }
+        ],
+        [
+          {
+            "id": "SM_Nature_FlowersGrass",
+            "rotation_deg": 270,
+            "z_m": 0,
+            "offset_xy_m": [
+              -1.35,
+              0.62
+            ]
+          }
+        ]
+      ],
+      [
+        [],
+        [],
+        [],
+        [
+          {
+            "id": "SM_Prop_Banner",
+            "rotation_deg": 0,
+            "z_m": 1.37,
+            "offset_xy_m": [
+              -1.48,
+              -0.33
+            ]
+          },
+          {
+            "id": "SM_Prop_Lantern",
+            "rotation_deg": 0,
+            "z_m": 1.44,
+            "offset_xy_m": [
+              -1.02,
+              -0.51
+            ]
+          },
+          {
+            "id": "SM_Prop_Banner",
+            "rotation_deg": 0,
+            "z_m": 1.37,
+            "offset_xy_m": [
+              1.48,
+              -0.33
+            ]
+          },
+          {
+            "id": "SM_Prop_Lantern",
+            "rotation_deg": 0,
+            "z_m": 1.44,
+            "offset_xy_m": [
+              1.02,
+              -0.51
+            ]
+          }
+        ],
+        [],
+        [],
+        []
+      ]
+    ]
+  }
+}

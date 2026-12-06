@@ -1,0 +1,1970 @@
+{
+  "schema_version": 1,
+  "length_unit": "metre",
+  "grid_m": 4,
+  "floor_m": 3,
+  "axes": {
+    "blender": {
+      "N": "+Y",
+      "E": "+X",
+      "S": "-Y",
+      "W": "-X",
+      "up": "+Z"
+    },
+    "unity_target": {
+      "N": "+Z",
+      "E": "+X",
+      "S": "-Z",
+      "W": "-X",
+      "up": "+Y"
+    }
+  },
+  "sockets": {
+    "OPEN": "No required lateral attachment",
+    "WALL": "0.50 m masonry at 2 m from pivot, z 0–3 m",
+    "PATH": "1.82 m paved lane centered on terrain edge",
+    "STACK": "Match full family suffix at a 3 m floor offset"
+  },
+  "assets": [
+    {
+      "id": "SM_Wall_Straight",
+      "name": "SM_Wall_Straight",
+      "category": "Architecture",
+      "family": "Wall",
+      "fbx": "FBX/Architecture/SM_Wall_Straight.fbx",
+      "dimensions_m": [
+        4.0,
+        0.575,
+        3.43
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -0.2875,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.2875,
+          3.43
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "WALL",
+        "S": "OPEN",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05",
+        "M_Stone_01"
+      ],
+      "triangles": 1276,
+      "tags": [
+        "masonry",
+        "curtain",
+        "straight"
+      ]
+    },
+    {
+      "id": "SM_Wall_Corner",
+      "name": "SM_Wall_Corner",
+      "category": "Architecture",
+      "family": "Wall",
+      "fbx": "FBX/Architecture/SM_Wall_Corner.fbx",
+      "dimensions_m": [
+        2.2875,
+        2.2875,
+        3.43
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.2875,
+          -0.2875,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          3.43
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "WALL",
+        "E": "WALL",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05",
+        "M_Stone_01"
+      ],
+      "triangles": 1276,
+      "tags": [
+        "masonry",
+        "curtain",
+        "corner"
+      ]
+    },
+    {
+      "id": "SM_Wall_End",
+      "name": "SM_Wall_End",
+      "category": "Architecture",
+      "family": "Wall",
+      "fbx": "FBX/Architecture/SM_Wall_End.fbx",
+      "dimensions_m": [
+        2.25,
+        0.575,
+        3.43
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -0.2875,
+          0.0
+        ],
+        "max": [
+          0.25,
+          0.2875,
+          3.43
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05",
+        "M_Stone_01"
+      ],
+      "triangles": 644,
+      "tags": [
+        "masonry",
+        "curtain",
+        "end"
+      ]
+    },
+    {
+      "id": "SM_Wall_TJunction",
+      "name": "SM_Wall_TJunction",
+      "category": "Architecture",
+      "family": "Wall",
+      "fbx": "FBX/Architecture/SM_Wall_TJunction.fbx",
+      "dimensions_m": [
+        4.0,
+        2.2875,
+        3.43
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -0.2875,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          3.43
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "WALL",
+        "E": "WALL",
+        "S": "OPEN",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05",
+        "M_Stone_01"
+      ],
+      "triangles": 1908,
+      "tags": [
+        "masonry",
+        "curtain",
+        "tjunction"
+      ]
+    },
+    {
+      "id": "SM_Wall_CrossJunction",
+      "name": "SM_Wall_CrossJunction",
+      "category": "Architecture",
+      "family": "Wall",
+      "fbx": "FBX/Architecture/SM_Wall_CrossJunction.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        3.43
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          3.43
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "WALL",
+        "E": "WALL",
+        "S": "WALL",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05",
+        "M_Stone_01"
+      ],
+      "triangles": 2540,
+      "tags": [
+        "masonry",
+        "curtain",
+        "crossjunction"
+      ]
+    },
+    {
+      "id": "SM_Wall_Arch",
+      "name": "SM_Wall_Arch",
+      "category": "Architecture",
+      "family": "Wall",
+      "fbx": "FBX/Architecture/SM_Wall_Arch.fbx",
+      "dimensions_m": [
+        4.0,
+        0.608,
+        3.43
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -0.304,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.304,
+          3.43
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "WALL",
+        "S": "OPEN",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05"
+      ],
+      "triangles": 1472,
+      "tags": [
+        "masonry",
+        "curtain",
+        "arch"
+      ]
+    },
+    {
+      "id": "SM_Wall_Window",
+      "name": "SM_Wall_Window",
+      "category": "Architecture",
+      "family": "Wall",
+      "fbx": "FBX/Architecture/SM_Wall_Window.fbx",
+      "dimensions_m": [
+        4.0,
+        0.746,
+        3.43
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -0.373,
+          0.0
+        ],
+        "max": [
+          2.0,
+          0.373,
+          3.43
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "WALL",
+        "S": "OPEN",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05"
+      ],
+      "triangles": 1904,
+      "tags": [
+        "masonry",
+        "curtain",
+        "window"
+      ]
+    },
+    {
+      "id": "SM_Tower_Round_Base",
+      "name": "SM_Tower_Round_Base",
+      "category": "Architecture",
+      "family": "Tower",
+      "fbx": "FBX/Architecture/SM_Tower_Round_Base.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        3.0
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          3.0
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "WALL",
+        "E": "WALL",
+        "S": "WALL",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "STACK_ROUND"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05"
+      ],
+      "triangles": 1004,
+      "tags": [
+        "masonry",
+        "round",
+        "base"
+      ]
+    },
+    {
+      "id": "SM_Tower_Round_Middle",
+      "name": "SM_Tower_Round_Middle",
+      "category": "Architecture",
+      "family": "Tower",
+      "fbx": "FBX/Architecture/SM_Tower_Round_Middle.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        3.0
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          3.0
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_ROUND",
+        "up": "STACK_ROUND"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Glass",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Wood_02",
+        "M_Stone_05"
+      ],
+      "triangles": 2636,
+      "tags": [
+        "masonry",
+        "round",
+        "middle"
+      ]
+    },
+    {
+      "id": "SM_Tower_Round_Battlement",
+      "name": "SM_Tower_Round_Battlement",
+      "category": "Architecture",
+      "family": "Tower",
+      "fbx": "FBX/Architecture/SM_Tower_Round_Battlement.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        1.17
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          1.17
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_ROUND",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone",
+        "M_Stone_03"
+      ],
+      "triangles": 996,
+      "tags": [
+        "masonry",
+        "round",
+        "battlement"
+      ]
+    },
+    {
+      "id": "SM_Roof_Cone",
+      "name": "SM_Roof_Cone",
+      "category": "Architecture",
+      "family": "Roof",
+      "fbx": "FBX/Architecture/SM_Roof_Cone.fbx",
+      "dimensions_m": [
+        4.512,
+        4.51192,
+        3.53
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.256,
+          -2.25596,
+          0.0
+        ],
+        "max": [
+          2.256,
+          2.25596,
+          3.53
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_ROUND",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Roof_02",
+        "M_Roof",
+        "M_Roof_03",
+        "M_Roof_01",
+        "M_Roof_05",
+        "M_Roof_04",
+        "M_Metal_01"
+      ],
+      "triangles": 1194,
+      "tags": [
+        "terracotta",
+        "round"
+      ]
+    },
+    {
+      "id": "SM_Tower_Square_Base",
+      "name": "SM_Tower_Square_Base",
+      "category": "Architecture",
+      "family": "Tower",
+      "fbx": "FBX/Architecture/SM_Tower_Square_Base.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        3.0
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          3.0
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "WALL",
+        "E": "WALL",
+        "S": "WALL",
+        "W": "WALL"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "STACK_SQUARE"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Stone_05"
+      ],
+      "triangles": 844,
+      "tags": [
+        "masonry",
+        "square",
+        "base"
+      ]
+    },
+    {
+      "id": "SM_Tower_Square_Middle",
+      "name": "SM_Tower_Square_Middle",
+      "category": "Architecture",
+      "family": "Tower",
+      "fbx": "FBX/Architecture/SM_Tower_Square_Middle.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        3.0
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          3.0
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_SQUARE",
+        "up": "STACK_SQUARE"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Glass",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone",
+        "M_Wood_02",
+        "M_Stone_05"
+      ],
+      "triangles": 2396,
+      "tags": [
+        "masonry",
+        "square",
+        "middle"
+      ]
+    },
+    {
+      "id": "SM_Tower_Square_Battlement",
+      "name": "SM_Tower_Square_Battlement",
+      "category": "Architecture",
+      "family": "Tower",
+      "fbx": "FBX/Architecture/SM_Tower_Square_Battlement.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        1.17
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          1.17
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_SQUARE",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone",
+        "M_Stone_03"
+      ],
+      "triangles": 796,
+      "tags": [
+        "masonry",
+        "square",
+        "battlement"
+      ]
+    },
+    {
+      "id": "SM_Roof_Pyramid",
+      "name": "SM_Roof_Pyramid",
+      "category": "Architecture",
+      "family": "Roof",
+      "fbx": "FBX/Architecture/SM_Roof_Pyramid.fbx",
+      "dimensions_m": [
+        4.43,
+        4.43,
+        3.08
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.215,
+          -2.215,
+          0.0
+        ],
+        "max": [
+          2.215,
+          2.215,
+          3.08
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_SQUARE",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Roof_02",
+        "M_Roof_05",
+        "M_Roof",
+        "M_Roof_01",
+        "M_Roof_03",
+        "M_Roof_04",
+        "M_Metal_01"
+      ],
+      "triangles": 880,
+      "tags": [
+        "terracotta",
+        "square"
+      ]
+    },
+    {
+      "id": "SM_Building_Base",
+      "name": "SM_Building_Base",
+      "category": "Architecture",
+      "family": "Building",
+      "fbx": "FBX/Architecture/SM_Building_Base.fbx",
+      "dimensions_m": [
+        3.87,
+        3.87,
+        3.0
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.935,
+          -1.935,
+          0.0
+        ],
+        "max": [
+          1.935,
+          1.935,
+          3.0
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "STACK_BUILDING"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_03",
+        "M_Stone_01",
+        "M_Wood_02",
+        "M_Wood_01",
+        "M_Stone_04",
+        "M_Stone",
+        "M_Stone_02"
+      ],
+      "triangles": 3340,
+      "tags": [
+        "timber",
+        "storey"
+      ]
+    },
+    {
+      "id": "SM_Building_Upper",
+      "name": "SM_Building_Upper",
+      "category": "Architecture",
+      "family": "Building",
+      "fbx": "FBX/Architecture/SM_Building_Upper.fbx",
+      "dimensions_m": [
+        3.9,
+        3.9,
+        3.0
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.95,
+          -1.95,
+          0.0
+        ],
+        "max": [
+          1.95,
+          1.95,
+          3.0
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_BUILDING",
+        "up": "STACK_BUILDING"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_03",
+        "M_Wood_02",
+        "M_Wood_01",
+        "M_Glass_01",
+        "M_Stone_01",
+        "M_Stone_04",
+        "M_Stone"
+      ],
+      "triangles": 4284,
+      "tags": [
+        "timber",
+        "storey"
+      ]
+    },
+    {
+      "id": "SM_Roof_Gable",
+      "name": "SM_Roof_Gable",
+      "category": "Architecture",
+      "family": "Roof",
+      "fbx": "FBX/Architecture/SM_Roof_Gable.fbx",
+      "dimensions_m": [
+        3.97,
+        3.986,
+        2.155
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.985,
+          -1.993,
+          0.0
+        ],
+        "max": [
+          1.985,
+          1.993,
+          2.155
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "STACK_BUILDING",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Roof_02",
+        "M_Wood_02",
+        "M_Wood_01",
+        "M_Roof_01",
+        "M_Roof",
+        "M_Roof_05",
+        "M_Roof_04",
+        "M_Roof_03"
+      ],
+      "triangles": 1076,
+      "tags": [
+        "terracotta",
+        "gable"
+      ]
+    },
+    {
+      "id": "SM_Terrain_StonePath",
+      "name": "SM_Terrain_StonePath",
+      "category": "Terrain",
+      "family": "Path",
+      "fbx": "FBX/Terrain/SM_Terrain_StonePath.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        0.265
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          -0.22
+        ],
+        "max": [
+          2.0,
+          2.0,
+          0.045
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "surface_center"
+      },
+      "lateral": {
+        "N": "PATH",
+        "E": "OPEN",
+        "S": "PATH",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Grass",
+        "M_Path_01",
+        "M_Path_03",
+        "M_Path_02",
+        "M_Path_04",
+        "M_Path"
+      ],
+      "triangles": 1396,
+      "tags": [
+        "paving",
+        "ground"
+      ]
+    },
+    {
+      "id": "SM_Terrain_Grass",
+      "name": "SM_Terrain_Grass",
+      "category": "Terrain",
+      "family": "Ground",
+      "fbx": "FBX/Terrain/SM_Terrain_Grass.fbx",
+      "dimensions_m": [
+        4.0,
+        4.0,
+        0.24393
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          -0.22
+        ],
+        "max": [
+          2.0,
+          2.0,
+          0.02393
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "surface_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Grass",
+        "M_Grass_01",
+        "M_Grass_02",
+        "M_Grass_03"
+      ],
+      "triangles": 272,
+      "tags": [
+        "grass",
+        "ground"
+      ]
+    },
+    {
+      "id": "SM_Prop_WoodDoor",
+      "name": "SM_Prop_WoodDoor",
+      "category": "Props",
+      "family": "Decoration",
+      "fbx": "FBX/Props/SM_Prop_WoodDoor.fbx",
+      "dimensions_m": [
+        1.4,
+        0.32482,
+        2.21119
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.7,
+          -0.23482,
+          0.0
+        ],
+        "max": [
+          0.7,
+          0.09,
+          2.21119
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Wood_01",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone_04",
+        "M_Stone",
+        "M_Wood_02",
+        "M_Wood",
+        "M_Metal",
+        "M_Metal_02"
+      ],
+      "triangles": 600,
+      "tags": [
+        "facade",
+        "wooddoor"
+      ]
+    },
+    {
+      "id": "SM_Prop_ArchWindow",
+      "name": "SM_Prop_ArchWindow",
+      "category": "Props",
+      "family": "Decoration",
+      "fbx": "FBX/Props/SM_Prop_ArchWindow.fbx",
+      "dimensions_m": [
+        0.94,
+        0.27,
+        1.10408
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.47,
+          -0.18,
+          0.0
+        ],
+        "max": [
+          0.47,
+          0.09,
+          1.10408
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Glass",
+        "M_Stone_01",
+        "M_Stone_03",
+        "M_Stone_04",
+        "M_Stone",
+        "M_Wood_02",
+        "M_Wood"
+      ],
+      "triangles": 492,
+      "tags": [
+        "facade",
+        "archwindow"
+      ]
+    },
+    {
+      "id": "SM_Prop_RoundWindow",
+      "name": "SM_Prop_RoundWindow",
+      "category": "Props",
+      "family": "Decoration",
+      "fbx": "FBX/Props/SM_Prop_RoundWindow.fbx",
+      "dimensions_m": [
+        1.02,
+        0.194,
+        1.02
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.51,
+          -0.13,
+          0.0
+        ],
+        "max": [
+          0.51,
+          0.064,
+          1.02
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Glass_01",
+        "M_Stone_03",
+        "M_Wood_02"
+      ],
+      "triangles": 212,
+      "tags": [
+        "facade",
+        "roundwindow"
+      ]
+    },
+    {
+      "id": "SM_Prop_Balcony",
+      "name": "SM_Prop_Balcony",
+      "category": "Props",
+      "family": "Decoration",
+      "fbx": "FBX/Props/SM_Prop_Balcony.fbx",
+      "dimensions_m": [
+        1.87,
+        0.9854,
+        1.14002
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.935,
+          -0.94,
+          -0.07902
+        ],
+        "max": [
+          0.935,
+          0.0454,
+          1.061
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "attachment"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Wood",
+        "M_Wood_01",
+        "M_Wood_02"
+      ],
+      "triangles": 500,
+      "tags": [
+        "facade",
+        "balcony"
+      ]
+    },
+    {
+      "id": "SM_Prop_Chimney",
+      "name": "SM_Prop_Chimney",
+      "category": "Props",
+      "family": "Decoration",
+      "fbx": "FBX/Props/SM_Prop_Chimney.fbx",
+      "dimensions_m": [
+        0.69,
+        0.5965,
+        1.48
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.345,
+          -0.304,
+          0.0
+        ],
+        "max": [
+          0.345,
+          0.2925,
+          1.48
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_04",
+        "M_Stone",
+        "M_Stone_01",
+        "M_Stone_02",
+        "M_Stone_03",
+        "M_Stone_05"
+      ],
+      "triangles": 424,
+      "tags": [
+        "facade",
+        "chimney"
+      ]
+    },
+    {
+      "id": "SM_Prop_Banner",
+      "name": "SM_Prop_Banner",
+      "category": "Props",
+      "family": "Decoration",
+      "fbx": "FBX/Props/SM_Prop_Banner.fbx",
+      "dimensions_m": [
+        1.19952,
+        0.11626,
+        1.79575
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.59506,
+          -0.0602,
+          0.0
+        ],
+        "max": [
+          0.60446,
+          0.05607,
+          1.79575
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Wood_02",
+        "M_Metal_02",
+        "M_Roof_02",
+        "M_Roof_01"
+      ],
+      "triangles": 108,
+      "tags": [
+        "facade",
+        "banner"
+      ]
+    },
+    {
+      "id": "SM_Prop_Lantern",
+      "name": "SM_Prop_Lantern",
+      "category": "Props",
+      "family": "Decoration",
+      "fbx": "FBX/Props/SM_Prop_Lantern.fbx",
+      "dimensions_m": [
+        0.5,
+        0.43301,
+        1.02
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.25,
+          -0.21651,
+          0.0
+        ],
+        "max": [
+          0.25,
+          0.21651,
+          1.02
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Metal",
+        "M_Glass_02"
+      ],
+      "triangles": 216,
+      "tags": [
+        "facade",
+        "lantern"
+      ]
+    },
+    {
+      "id": "SM_Nature_TreeBroad",
+      "name": "SM_Nature_TreeBroad",
+      "category": "Nature",
+      "family": "Nature",
+      "fbx": "FBX/Nature/SM_Nature_TreeBroad.fbx",
+      "dimensions_m": [
+        4.04956,
+        3.9818,
+        4.80532
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.95742,
+          -1.84063,
+          0.0
+        ],
+        "max": [
+          2.09214,
+          2.14118,
+          4.80532
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Wood_01",
+        "M_Leaves_02",
+        "M_Leaves_01",
+        "M_Leaves_04",
+        "M_Leaves",
+        "M_Leaves_03"
+      ],
+      "triangles": 740,
+      "tags": [
+        "landscape",
+        "treebroad"
+      ]
+    },
+    {
+      "id": "SM_Nature_TreeTall",
+      "name": "SM_Nature_TreeTall",
+      "category": "Nature",
+      "family": "Nature",
+      "fbx": "FBX/Nature/SM_Nature_TreeTall.fbx",
+      "dimensions_m": [
+        2.89026,
+        2.87679,
+        5.80532
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.39085,
+          -1.36908,
+          0.0
+        ],
+        "max": [
+          1.49942,
+          1.50771,
+          5.80532
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Wood_01",
+        "M_Leaves_02",
+        "M_Leaves_01",
+        "M_Leaves_04",
+        "M_Leaves",
+        "M_Leaves_03"
+      ],
+      "triangles": 740,
+      "tags": [
+        "landscape",
+        "treetall"
+      ]
+    },
+    {
+      "id": "SM_Nature_Bush",
+      "name": "SM_Nature_Bush",
+      "category": "Nature",
+      "family": "Nature",
+      "fbx": "FBX/Nature/SM_Nature_Bush.fbx",
+      "dimensions_m": [
+        2.0535,
+        1.49678,
+        1.13362
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.03609,
+          -0.75165,
+          -0.04218
+        ],
+        "max": [
+          1.01741,
+          0.74514,
+          1.09144
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Leaves_02",
+        "M_Leaves_01",
+        "M_Leaves_04",
+        "M_Leaves"
+      ],
+      "triangles": 320,
+      "tags": [
+        "landscape",
+        "bush"
+      ]
+    },
+    {
+      "id": "SM_Nature_Rocks",
+      "name": "SM_Nature_Rocks",
+      "category": "Nature",
+      "family": "Nature",
+      "fbx": "FBX/Nature/SM_Nature_Rocks.fbx",
+      "dimensions_m": [
+        1.94413,
+        1.35337,
+        1.13362
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.95281,
+          -0.69619,
+          -0.04218
+        ],
+        "max": [
+          0.99132,
+          0.65718,
+          1.09144
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Stone_02",
+        "M_Stone_01",
+        "M_Stone_04",
+        "M_Stone"
+      ],
+      "triangles": 80,
+      "tags": [
+        "landscape",
+        "rocks"
+      ]
+    },
+    {
+      "id": "SM_Nature_FlowersGrass",
+      "name": "SM_Nature_FlowersGrass",
+      "category": "Nature",
+      "family": "Nature",
+      "fbx": "FBX/Nature/SM_Nature_FlowersGrass.fbx",
+      "dimensions_m": [
+        0.92481,
+        1.01228,
+        0.43743
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.3984,
+          -0.50703,
+          -0.00822
+        ],
+        "max": [
+          0.52641,
+          0.50525,
+          0.42922
+        ]
+      },
+      "pivot": {
+        "blender_m": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "base_center"
+      },
+      "lateral": {
+        "N": "OPEN",
+        "E": "OPEN",
+        "S": "OPEN",
+        "W": "OPEN"
+      },
+      "vertical": {
+        "down": "OPEN",
+        "up": "OPEN"
+      },
+      "rotations_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "materials": [
+        "M_Leaves_01",
+        "M_Flowers",
+        "M_Leaves_02",
+        "M_Flowers_02"
+      ],
+      "triangles": 1152,
+      "tags": [
+        "landscape",
+        "flowersgrass"
+      ]
+    }
+  ]
+}
