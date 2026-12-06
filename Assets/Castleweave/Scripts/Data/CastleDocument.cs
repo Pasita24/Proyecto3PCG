@@ -26,6 +26,8 @@ namespace CastlePCG.Documents
         public float visualHeight; // Metres above the document origin.
         public Vector2 offset; // Metres in Unity X/Z.
         public bool isProtected;
+        public bool variantPinned; // Explicit manual placement, preserved by optimization.
+        public bool autoWall; // Opt in to local variant adaptation.
         public bool fromLegacy;
         public int legacyId;
     }

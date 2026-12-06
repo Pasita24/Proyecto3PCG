@@ -39,7 +39,7 @@ namespace CastlePCG.Generation
                             new Vector3Int(bounds.Max.x,level,bounds.Max.z));
                     var stage=new CastleGenerationRequest(working,request.Algorithm,request.Seed,layer,level,
                         region,request.WholeLayer,request.MaxBacktracks,request.MaxChecks,request.MarkovAttempts,
-                        request.HybridIntensity) { CoordinatedContext=true };
+                        request.HybridIntensity) { CoordinatedContext=true, DomainCache=request.DomainCache, RespectVariantPins=request.RespectVariantPins };
                     var output=CastleDocumentGenerator.Generate(stage,catalog,examples);
                     result.Attempts+=output.Attempts;
                     result.Backtracks+=output.Backtracks;

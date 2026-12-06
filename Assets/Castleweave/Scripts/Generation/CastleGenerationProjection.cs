@@ -39,7 +39,7 @@ namespace CastlePCG.Generation
                 bool selected=request.WholeLayer || region.HasValue && cell.x>=region.Value.Min.x &&
                     cell.x<=region.Value.Max.x && cell.z>=region.Value.Min.z && cell.z<=region.Value.Max.z;
                 bool edit=selected && !source.IsProtected(cell) &&
-                    (!item.HasValue || item.Value.layer==request.Layer && !item.Value.isProtected);
+                    (!item.HasValue || item.Value.layer==request.Layer && !item.Value.isProtected && !(request.RespectVariantPins && item.Value.variantPinned));
                 Work.selectedRegion[i]=edit;
                 Work.protectedCells[i]=!edit;
                 if (!edit) continue;

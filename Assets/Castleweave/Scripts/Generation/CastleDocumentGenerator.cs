@@ -25,6 +25,8 @@ namespace CastlePCG.Generation
         public int MarkovAttempts { get; }
         public float HybridIntensity { get; }
         internal bool CoordinatedContext { get; set; }
+        internal CastleGenerationCache DomainCache { get; set; }
+        internal bool RespectVariantPins { get; set; }
 
         public CastleGenerationRequest(CastleDocument source,PCGAlgorithm algorithm,int seed,CastleLayer layer,
             int level,CastleRegion? region,bool wholeLayer=false,int maxBacktracks=256,int maxChecks=2000000,
@@ -94,6 +96,15 @@ namespace CastlePCG.Generation
 
         public void Reject() { candidate=null; revision=null; }
 
+        internal void StageRanked(CastleDocument document, string sourceRevision, CastleDocument confirmed)
+        {
+            Reject();
+            if (sourceRevision != CastleDocumentGenerator.RevisionOf(confirmed))
+                throw new InvalidOperationException("El documento confirmado cambió desde la búsqueda.");
+            candidate = document.DeepCopy();
+            revision = sourceRevision;
+        }
+
         public CastleDocument Accept(CastleDocument confirmed)
         {
             if (candidate == null) throw new InvalidOperationException("No pending proposal.");
@@ -126,7 +137,7 @@ namespace CastlePCG.Generation
             {
                 ValidateRequest(request,catalog);
                 var source=request.Source.DeepCopy();
-                var domain=CastleGenerationDomain.Train(catalog,corpus,request.Layer);
+                var domain=request.DomainCache?.Get(catalog,corpus,request.Layer) ?? CastleGenerationDomain.Train(catalog,corpus,request.Layer);
                 var projection=new CastleGenerationProjection(source,request,catalog,domain,result);
                 var rules=new CastleSolverRules
                 {
