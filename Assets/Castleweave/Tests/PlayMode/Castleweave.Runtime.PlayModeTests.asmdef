@@ -1,0 +1,5 @@
+﻿{
+    "name": "Castleweave.Runtime.PlayModeTests",
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}

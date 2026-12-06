@@ -23,7 +23,7 @@ namespace CastlePCG.Documents
         }
 
         public static CastleDocument Edit(CastleDocument source, CWCatalog catalog, Vector3Int cell,
-            CastleLayer layer, CWModule module, int rotation = 0, bool autoWall = false)
+            CastleLayer layer, CWModule module, int rotation = 0, bool autoWall = false, bool requireVerticalPorts = false)
         {
             var doc = source.DeepCopy();
             if (doc.IsProtected(cell)) throw new InvalidOperationException("Celda protegida.");
@@ -44,7 +44,7 @@ namespace CastlePCG.Documents
                     state = CastleConnectivity.StateFor(module), rotation = rotation,
                     visualHeight = cell.y * doc.Grid.floor, autoWall = autoWall, variantPinned = true
                 };
-                if (!Supported(doc, item)) throw new InvalidOperationException("Falta soporte en el piso inferior.");
+                if (!Supported(doc, item, catalog, requireVerticalPorts)) throw new InvalidOperationException("Falta soporte en el piso inferior.");
                 if (existing.Length == 0) doc.Add(item, catalog);
                 else
                 {
@@ -53,15 +53,42 @@ namespace CastlePCG.Documents
                 }
             }
 
+            FinishEdit(source, doc, catalog, cell, requireVerticalPorts);
+            return doc;
+        }
+
+        public static CastleDocument Rotate(CastleDocument source, CWCatalog catalog, Vector3Int cell,
+            CastleLayer layer, string instanceId, bool requireVerticalPorts = false)
+        {
+            var item = source.At(cell, layer).LastOrDefault(e => e.instanceId == instanceId);
+            if (string.IsNullOrEmpty(item.instanceId) || string.IsNullOrEmpty(item.assetId))
+                throw new InvalidOperationException("No hay pieza con variante para girar.");
+            var module = catalog.Require(item.assetId);
+            var rotations = module.rotations.OrderBy(angle => angle).ToArray();
+            if (rotations.Length <= 1) throw new InvalidOperationException("La pieza no tiene giros alternativos.");
+            item.rotation = rotations[(Array.IndexOf(rotations, item.rotation) + 1) % rotations.Length];
+            item.autoWall = false;
+            item.variantPinned = true;
+            var copy = source.DeepCopy();
+            copy.Replace(item.instanceId, item, catalog);
+            if (!Supported(copy, item, catalog, requireVerticalPorts))
+                throw new InvalidOperationException("El giro no conserva el soporte.");
+            FinishEdit(source, copy, catalog, cell, requireVerticalPorts);
+            return copy;
+        }
+
+        private static void FinishEdit(CastleDocument source, CastleDocument doc, CWCatalog catalog, Vector3Int cell,
+            bool requireVerticalPorts)
+        {
             var above = cell + Vector3Int.up;
-            if (doc.Contains(above) && doc.At(above).Any(item => Supported(source, item) && !Supported(doc, item)))
+            if (doc.Contains(above) && doc.At(above).Any(item =>
+                Supported(source, item, catalog, requireVerticalPorts) && !Supported(doc, item, catalog, requireVerticalPorts)))
                 throw new InvalidOperationException("La operación dejaría una pieza superior sin soporte.");
 
             Adapt(doc, catalog, cell);
             for (int d = 0; d < 4; d++)
                 if (doc.TryNeighbor(cell, (CastleDirection)d, out var neighbor))
                     Adapt(doc, catalog, neighbor);
-            return doc;
         }
 
         public static CastleDocument SetProtection(CastleDocument source, CastleRegion region, bool protect)
@@ -76,9 +103,22 @@ namespace CastlePCG.Documents
             return copy;
         }
 
-        private static bool Supported(CastleDocument doc, CastleElement item) =>
-            item.cell.y == 0 || item.layer == CastleLayer.Detail ||
-            doc.At(item.cell + Vector3Int.down).Any(b => CastleConnectivity.Supports(b.state));
+        private static bool Supported(CastleDocument doc, CastleElement item, CWCatalog catalog, bool strict)
+        {
+            if (item.layer == CastleLayer.Detail) return true;
+            if (item.cell.y == 0)
+                return !strict || item.layer is not (CastleLayer.Upper or CastleLayer.Crown);
+            if (!strict)
+                return doc.At(item.cell + Vector3Int.down).Any(b => CastleConnectivity.Supports(b.state));
+            if (item.layer == CastleLayer.Ground || catalog.Find(item.assetId) is not CWModule current) return false;
+            return doc.At(item.cell + Vector3Int.down).Any(b =>
+                b.layer is CastleLayer.Architecture or CastleLayer.Upper &&
+                CastleConnectivity.Supports(b.state) && catalog.Find(b.assetId) is CWModule support &&
+                (current.vertical.down == support.vertical.up &&
+                    current.vertical.down.StartsWith("STACK", StringComparison.Ordinal) ||
+                    item.state == CastleState.Wall && b.state == CastleState.Wall &&
+                    current.vertical.down == "OPEN" && support.vertical.up == "OPEN"));
+        }
 
         private static void Adapt(CastleDocument doc, CWCatalog catalog, Vector3Int cell)
         {
