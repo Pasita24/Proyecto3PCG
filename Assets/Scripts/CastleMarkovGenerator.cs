@@ -23,6 +23,10 @@ namespace CastlePCG
             CastleMapData sourceMap,
             CastleLearningModel model,
             int seed)
+            => Generate(sourceMap,model,seed,null);
+
+        internal static CastleGenerationResult Generate(CastleMapData sourceMap, CastleLearningModel model,
+            int seed, CastleSolverRules rules)
         {
             var result = new CastleGenerationResult
             {
@@ -96,6 +100,10 @@ namespace CastlePCG
             var contextDirs = new List<int>(6);
             var contextTiles = new List<int>(6);
 
+            var candidates = new List<int>(tileCount);
+            var neighbors = new List<int>(6);
+            var neighborDirections = new List<int>(6);
+
             // 2. Recorrido determinista capa por capa (de abajo hacia arriba: Y -> Z -> X)
             for (int y = 0; y < height; y++)
             {
@@ -109,6 +117,8 @@ namespace CastlePCG
                         // Reunir contexto: vecinos dentro de los límites que ya están conocidos
                         contextDirs.Clear();
                         contextTiles.Clear();
+                        neighbors.Clear();
+                        neighborDirections.Clear();
 
                         for (int d = 0; d < CastleLearningModel.DirectionCount; d++)
                         {
@@ -121,10 +131,43 @@ namespace CastlePCG
                             if (!sourceMap.InBounds(nx, ny, nz)) continue;
 
                             int nIdx = sourceMap.GetIndex(nx, ny, nz);
+                            neighbors.Add(nIdx);
+                            neighborDirections.Add(d);
                             if (known[nIdx])
                             {
                                 contextDirs.Add(CastleLearningModel.Opposite(d));
                                 contextTiles.Add(workingIndices[nIdx]);
+                            }
+                        }
+
+                        if (rules != null)
+                        {
+                            candidates.Clear();
+                            for (int t = 0; t < tileCount; t++)
+                            {
+                                rules.Spend();
+                                if (model.Frequencies[t] == 0 || !rules.Allows(idx,t)) continue;
+                                bool valid = true;
+                                for (int j = 0; valid && j < neighbors.Count; j++)
+                                {
+                                    int n = neighbors[j], direction = neighborDirections[j];
+                                    if (known[n])
+                                        valid = rules.Pair(direction,t,workingIndices[n]);
+                                    else if (editable[n])
+                                    {
+                                        valid = false;
+                                        for (int next = 0; !valid && next < tileCount; next++)
+                                            if (model.Frequencies[next] > 0 && rules.Allows(n,next))
+                                                valid = rules.Pair(direction,t,next);
+                                    }
+                                }
+                                if (valid) candidates.Add(t);
+                            }
+                            if (candidates.Count == 0)
+                            {
+                                result.Contradictions++;
+                                result.Message = $"Markov: no geometrically possible candidate at ({x},{y},{z}).";
+                                return result;
                             }
                         }
 
@@ -144,6 +187,7 @@ namespace CastlePCG
 
                             for (int t = 0; t < tileCount; t++)
                             {
+                                if (rules != null && !candidates.Contains(t)) { probs[t] = 0; continue; }
                                 double prod = 1.0;
                                 for (int c = 0; c < k; c++)
                                 {
@@ -160,6 +204,7 @@ namespace CastlePCG
                                 result.Fallbacks++;
                                 for (int t = 0; t < tileCount; t++)
                                 {
+                                    if (rules != null && !candidates.Contains(t)) { probs[t] = 0; continue; }
                                     double avg = 0.0;
                                     for (int c = 0; c < k; c++)
                                     {
@@ -179,7 +224,8 @@ namespace CastlePCG
                             }
                         }
 
-                        int chosen = SampleDistribution(probs, rng);
+                        int chosen = rules == null ? SampleDistribution(probs, rng) :
+                            CastleWFCGenerator.ChooseWeighted(candidates,probs,rng);
                         workingIndices[idx] = chosen;
                         known[idx] = true;
                         result.Observations++;

@@ -7,7 +7,8 @@ namespace CastlePCG
     public enum PCGAlgorithm
     {
         WFC,
-        Markov
+        Markov,
+        Hybrid
     }
 
     // Resultado unificado que devuelven tanto WFC 3D como Cadenas de Markov 3D
@@ -62,6 +63,10 @@ namespace CastlePCG
             CastleLearningModel model,
             int seed,
             int maxBacktracks = 2000)
+            => Generate(sourceMap, model, seed, maxBacktracks, null);
+
+        internal static CastleGenerationResult Generate(CastleMapData sourceMap, CastleLearningModel model,
+            int seed, int maxBacktracks, CastleSolverRules rules)
         {
             var result = new CastleGenerationResult
             {
@@ -145,7 +150,14 @@ namespace CastlePCG
                         int idx = sourceMap.GetIndex(x, y, z);
                         if (editable[idx])
                         {
-                            domains[idx] = new List<int>(availableTiles);
+                            domains[idx] = rules == null ? new List<int>(availableTiles) :
+                                availableTiles.FindAll(t => rules.Allows(idx,t));
+                            if (domains[idx].Count == 0)
+                            {
+                                result.Contradictions++;
+                                result.Message = $"WFC: empty initial domain at ({x},{y},{z}).";
+                                return result;
+                            }
                         }
                         else
                         {
@@ -181,7 +193,7 @@ namespace CastlePCG
             // 4. Ciclo principal de WFC: Propagar -> (Backtrack si contradicción) -> Observar
             while (true)
             {
-                bool contradiction = Propagate(sourceMap, model, editable, domains, pendingArcs);
+                bool contradiction = Propagate(sourceMap, model, editable, domains, pendingArcs, rules);
 
                 if (contradiction)
                 {
@@ -217,7 +229,7 @@ namespace CastlePCG
                     Decision3D decision = decisions.Peek();
                     domains = CloneDomains(decision.snapshot);
 
-                    double[] weights = GetWeights(sourceMap, model, domains, decision.x, decision.y, decision.z);
+                    double[] weights = GetWeights(sourceMap, model, domains, decision.x, decision.y, decision.z, rules);
                     int chosen = ChooseWeighted(decision.remaining, weights, rng);
                     decision.remaining.Remove(chosen);
 
@@ -229,7 +241,7 @@ namespace CastlePCG
                 // Buscar siguiente celda editable sin resolver (dominio > 1)
                 Vector3Int cell = firstObservation
                     ? FindRandomUnresolved(sourceMap, editable, domains, rng)
-                    : FindLowestEntropy(sourceMap, model, editable, domains, rng);
+                    : FindLowestEntropy(sourceMap, model, editable, domains, rng, rules);
 
                 if (cell.x < 0)
                 {
@@ -240,17 +252,10 @@ namespace CastlePCG
                 firstObservation = false;
 
                 int cellIdx = sourceMap.GetIndex(cell.x, cell.y, cell.z);
-                double[] cellWeights = GetWeights(sourceMap, model, domains, cell.x, cell.y, cell.z);
+                double[] cellWeights = GetWeights(sourceMap, model, domains, cell.x, cell.y, cell.z, rules);
 
-                var remaining = new List<int>();
-                foreach (int t in domains[cellIdx])
-                {
-                    if (cellWeights[t] > 0)
-                        remaining.Add(t);
-                }
-
-                if (remaining.Count == 0)
-                    remaining.AddRange(domains[cellIdx]);
+                // Preserve zero-weight choices as valid backtracking alternatives.
+                var remaining = new List<int>(domains[cellIdx]);
 
                 int picked = ChooseWeighted(remaining, cellWeights, rng);
                 remaining.Remove(picked);
@@ -299,10 +304,11 @@ namespace CastlePCG
             CastleLearningModel model,
             bool[] editable,
             List<int>[] domains,
-            Queue<Arc3D> pendingArcs)
+            Queue<Arc3D> pendingArcs, CastleSolverRules rules)
         {
             while (pendingArcs.Count > 0)
             {
+                rules?.Spend();
                 Arc3D arc = pendingArcs.Dequeue();
                 Vector3Int offset = CastleLearningModel.Offsets[arc.direction];
 
@@ -328,7 +334,8 @@ namespace CastlePCG
 
                     for (int s = 0; s < sourceDomain.Count; s++)
                     {
-                        if (model.IsCompatible(arc.direction, sourceDomain[s], candidate))
+                        if (model.IsCompatible(arc.direction, sourceDomain[s], candidate) &&
+                            (rules == null || rules.Pair(arc.direction,sourceDomain[s],candidate)))
                         {
                             supported = true;
                             break;
@@ -391,7 +398,7 @@ namespace CastlePCG
             CastleMapData map,
             CastleLearningModel model,
             List<int>[] domains,
-            int x, int y, int z)
+            int x, int y, int z, CastleSolverRules rules)
         {
             var weights = new double[model.TileCount];
             List<int> domain = domains[map.GetIndex(x, y, z)];
@@ -401,8 +408,12 @@ namespace CastlePCG
                 weights[t] = model.GlobalProbability(t);
             }
 
+            var policy=rules?.WeightPolicy;
+            if (policy == null && rules?.GlobalWeights == true) return weights;
+
             int resolvedNeighbors = 0;
             var conditionalSum = new double[model.TileCount];
+            var observations=policy == null ? null : new List<(int Direction,int State)>(6);
 
             for (int d = 0; d < CastleLearningModel.DirectionCount; d++)
             {
@@ -418,6 +429,7 @@ namespace CastlePCG
                 {
                     int neighborTile = neighborDomain[0];
                     int oppositeDir = CastleLearningModel.Opposite(d);
+                    observations?.Add((oppositeDir,neighborTile));
                     resolvedNeighbors++;
 
                     foreach (int t in domain)
@@ -426,6 +438,9 @@ namespace CastlePCG
                     }
                 }
             }
+
+            if (policy != null)
+                return policy(new Vector3Int(x,y,z), domain.AsReadOnly(), observations.AsReadOnly(), model, weights);
 
             if (resolvedNeighbors > 0)
             {
@@ -489,7 +504,7 @@ namespace CastlePCG
         }
 
         private static Vector3Int FindLowestEntropy(
-            CastleMapData map, CastleLearningModel model, bool[] editable, List<int>[] domains, System.Random rng)
+            CastleMapData map, CastleLearningModel model, bool[] editable, List<int>[] domains, System.Random rng, CastleSolverRules rules)
         {
             double bestEntropy = double.PositiveInfinity;
             var selected = new Vector3Int(-1, -1, -1);
@@ -503,7 +518,8 @@ namespace CastlePCG
                         int idx = map.GetIndex(x, y, z);
                         if (!editable[idx] || domains[idx].Count <= 1) continue;
 
-                        double[] weights = GetWeights(map, model, domains, x, y, z);
+                        rules?.Spend();
+                        double[] weights = GetWeights(map, model, domains, x, y, z, rules);
                         double entropy = CalculateEntropy(domains[idx], weights) + rng.NextDouble() * 1e-9;
 
                         if (entropy < bestEntropy)
@@ -518,7 +534,7 @@ namespace CastlePCG
             return selected;
         }
 
-        private static int ChooseWeighted(List<int> candidates, double[] weights, System.Random rng)
+        internal static int ChooseWeighted(List<int> candidates, double[] weights, System.Random rng)
         {
             double total = 0.0;
             foreach (int t in candidates)
