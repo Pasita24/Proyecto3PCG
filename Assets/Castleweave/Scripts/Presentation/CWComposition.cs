@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using CastlePCG.Documents;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -12,7 +14,10 @@ namespace Castleweave
 {
     public static class CWComposition
     {
-        public static CWPresentation Read(string json, CWCatalog catalog)
+        public static CWPresentation Read(string json, CWCatalog catalog) =>
+            CastleDocumentPresentation.Build(ReadDocument(json, catalog), catalog);
+
+        public static CastleDocument ReadDocument(string json, CWCatalog catalog, int seed = 0)
         {
             using var reader = JsonReaderWriterFactory.CreateJsonReader(
                 Encoding.UTF8.GetBytes(json), XmlDictionaryReaderQuotas.Max);
@@ -29,12 +34,16 @@ namespace Castleweave
                 Field(document, "rotation").Value != "positive around Blender +Z")
                 throw new InvalidDataException("Unsupported composition coordinate convention.");
 
-            var composition = new CWPresentation();
+            var elements = new List<CastleElement>();
+            int maxLevel = 0;
             var layers = Field(document, "layers");
             if (!layers.HasElements)
                 throw new InvalidDataException("Composition has no layers.");
             foreach (var layer in layers.Elements())
             {
+                if (!Enum.TryParse(layer.Name.LocalName, false, out CastleLayer semanticLayer) ||
+                    semanticLayer.ToString() != layer.Name.LocalName)
+                    throw new InvalidDataException("Unknown semantic layer: " + layer.Name);
                 var rows = ArrayOf(layer, depth);
                 for (int row = 0; row < depth; row++)
                 {
@@ -47,15 +56,25 @@ namespace Castleweave
                         if (rotation % 90 != 0 || !module.rotations.Contains(rotation))
                             throw new InvalidDataException("Invalid rotation for " + module.id);
                         var offset = ArrayOf(Field(entry, "offset_xy_m"), 2);
-                        var position = new Vector3(
-                            (col - (width - 1) * .5f) * step + Number(offset[0]),
-                            Number(Field(entry, "z_m")),
-                            ((depth - 1) * .5f - row) * step + Number(offset[1]));
-                        composition.pieces.Add(new CWPlacement(module, layer.Name.LocalName, position, rotation));
+                        float height = Number(Field(entry, "z_m"));
+                        int level = Mathf.FloorToInt(height / catalog.floorHeight + .00001f);
+                        maxLevel = Mathf.Max(maxLevel, level);
+                        elements.Add(new CastleElement
+                        {
+                            instanceId = $"{semanticLayer}-{col}-{row}-{elements.Count}",
+                            cell = new Vector3Int(col, level, depth - 1 - row),
+                            layer = semanticLayer, state = CastleConnectivity.StateFor(module),
+                            assetId = module.id, family = module.family, rotation = rotation,
+                            visualHeight = height, offset = new Vector2(Number(offset[0]), Number(offset[1]))
+                        });
                     }
                 }
             }
-            return composition;
+            var origin = new Vector3(-width * step / 2, 0, -depth * step / 2);
+            var result = new CastleDocument(Field(document, "id").Value, width, depth, maxLevel + 1,
+                new CWMetricGrid(step, catalog.floorHeight), seed, origin);
+            foreach (var item in elements) result.Add(item, catalog);
+            return result;
         }
 
         private static XElement Field(XElement item, string name) =>

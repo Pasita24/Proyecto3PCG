@@ -30,7 +30,10 @@ namespace Castleweave
             this.legacyMoat = legacyMoat;
         }
 
-        public CWPresentation Build(CastleMapData source, bool presentationGround = true)
+        public CWPresentation Build(CastleMapData source, bool presentationGround = true) =>
+            Build(source, presentationGround, null);
+
+        public CWPresentation Build(CastleMapData source, bool presentationGround, Action<Vector3Int, int> onUnresolvedWall)
         {
             if (source == null || !source.IsValid)
                 throw new ArgumentException("A valid legacy map is required.", nameof(source));
@@ -66,7 +69,7 @@ namespace Castleweave
                     switch (id)
                     {
                         case 0: break;
-                        case 1: AddWall(result,map,gates,x,y,z); break;
+                        case 1: AddWall(result,map,gates,x,y,z,onUnresolvedWall); break;
                         case 2: AddTower(result,map,x,y,z); break;
                         case 3:
                             if (y > 0)
@@ -98,7 +101,8 @@ namespace Castleweave
             map.GetCell(at.x,at.y,at.z) == 2 && map.GetCell(at.x,at.y-1,at.z) != 2 &&
             catalog.Require(TowerPrefix(at.x,at.z) + "_Base").lateral.Get(direction) == "WALL";
 
-        private void AddWall(CWPresentation result, CastleMapData map, int[] gates, int x, int y, int z)
+        private void AddWall(CWPresentation result, CastleMapData map, int[] gates, int x, int y, int z,
+            Action<Vector3Int, int> onUnresolvedWall)
         {
             int mask = 0;
             for (int d = 0; d < 4; d++)
@@ -124,6 +128,7 @@ namespace Castleweave
                     result.diagnostics.Add($"Floating legacy wall {x},{y},{z} shown at its original level.");
                 return;
             }
+            onUnresolvedWall?.Invoke(new Vector3Int(x,y,z), mask);
             result.diagnostics.Add($"Wall {x},{y},{z} omitted: no matching WALL port mask ({mask}).");
         }
 

@@ -1,0 +1,1490 @@
+{
+    "version": 1,
+    "documentId": "Castillo_Rectangular",
+    "width": 7,
+    "depth": 4,
+    "levels": 3,
+    "seed": 0,
+    "grid": {
+        "horizontal": 4.0,
+        "floor": 3.0
+    },
+    "origin": {
+        "x": -14.0,
+        "y": 0.0,
+        "z": -8.0
+    },
+    "elements": [
+        {
+            "instanceId": "Ground-0-0-0",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-1-0-1",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-2-0-2",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 2,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-3-0-3",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-4-0-4",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 4,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-5-0-5",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-6-0-6",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-0-1-7",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-1-1-8",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-2-1-9",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 2,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-3-1-10",
+            "state": 1,
+            "assetId": "SM_Terrain_StonePath",
+            "family": "Path",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-4-1-11",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 4,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-5-1-12",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-6-1-13",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-0-2-14",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-1-2-15",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-2-2-16",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 2,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-3-2-17",
+            "state": 1,
+            "assetId": "SM_Terrain_StonePath",
+            "family": "Path",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-4-2-18",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 4,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-5-2-19",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-6-2-20",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-0-3-21",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-1-3-22",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-2-3-23",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 2,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-3-3-24",
+            "state": 1,
+            "assetId": "SM_Terrain_StonePath",
+            "family": "Path",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-4-3-25",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 4,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-5-3-26",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Ground-6-3-27",
+            "state": 0,
+            "assetId": "SM_Terrain_Grass",
+            "family": "Ground",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 0,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-0-0-28",
+            "state": 3,
+            "assetId": "SM_Tower_Square_Base",
+            "family": "Tower",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-1-0-29",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-2-0-30",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 2,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-3-0-31",
+            "state": 2,
+            "assetId": "SM_Wall_Window",
+            "family": "Wall",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-4-0-32",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 4,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-5-0-33",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-6-0-34",
+            "state": 3,
+            "assetId": "SM_Tower_Round_Base",
+            "family": "Tower",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 3
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-0-1-35",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 1,
+            "rotation": 90,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-1-1-36",
+            "state": 5,
+            "assetId": "SM_Building_Base",
+            "family": "Building",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-5-1-37",
+            "state": 5,
+            "assetId": "SM_Building_Base",
+            "family": "Building",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 1,
+            "rotation": 90,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-6-1-38",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 1,
+            "rotation": 90,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-0-2-39",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 1,
+            "rotation": 90,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-6-2-40",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 1,
+            "rotation": 90,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-0-3-41",
+            "state": 3,
+            "assetId": "SM_Tower_Round_Base",
+            "family": "Tower",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-1-3-42",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-2-3-43",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 2,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-3-3-44",
+            "state": 4,
+            "assetId": "SM_Wall_Arch",
+            "family": "Wall",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-4-3-45",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 4,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-5-3-46",
+            "state": 2,
+            "assetId": "SM_Wall_Straight",
+            "family": "Wall",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Architecture-6-3-47",
+            "state": 3,
+            "assetId": "SM_Tower_Square_Base",
+            "family": "Tower",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 1,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Upper-0-0-48",
+            "state": 3,
+            "assetId": "SM_Tower_Square_Middle",
+            "family": "Tower",
+            "cell": {
+                "x": 0,
+                "y": 1,
+                "z": 3
+            },
+            "layer": 2,
+            "rotation": 0,
+            "visualHeight": 3.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Upper-6-0-49",
+            "state": 3,
+            "assetId": "SM_Tower_Round_Middle",
+            "family": "Tower",
+            "cell": {
+                "x": 6,
+                "y": 1,
+                "z": 3
+            },
+            "layer": 2,
+            "rotation": 0,
+            "visualHeight": 3.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Upper-1-1-50",
+            "state": 5,
+            "assetId": "SM_Building_Upper",
+            "family": "Building",
+            "cell": {
+                "x": 1,
+                "y": 1,
+                "z": 2
+            },
+            "layer": 2,
+            "rotation": 0,
+            "visualHeight": 3.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Upper-0-3-51",
+            "state": 3,
+            "assetId": "SM_Tower_Round_Middle",
+            "family": "Tower",
+            "cell": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+            },
+            "layer": 2,
+            "rotation": 0,
+            "visualHeight": 3.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Upper-6-3-52",
+            "state": 3,
+            "assetId": "SM_Tower_Square_Middle",
+            "family": "Tower",
+            "cell": {
+                "x": 6,
+                "y": 1,
+                "z": 0
+            },
+            "layer": 2,
+            "rotation": 0,
+            "visualHeight": 3.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Crown-0-0-53",
+            "state": 6,
+            "assetId": "SM_Roof_Pyramid",
+            "family": "Roof",
+            "cell": {
+                "x": 0,
+                "y": 2,
+                "z": 3
+            },
+            "layer": 3,
+            "rotation": 0,
+            "visualHeight": 6.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Crown-6-0-54",
+            "state": 6,
+            "assetId": "SM_Roof_Cone",
+            "family": "Roof",
+            "cell": {
+                "x": 6,
+                "y": 2,
+                "z": 3
+            },
+            "layer": 3,
+            "rotation": 0,
+            "visualHeight": 6.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Crown-1-1-55",
+            "state": 6,
+            "assetId": "SM_Roof_Gable",
+            "family": "Roof",
+            "cell": {
+                "x": 1,
+                "y": 2,
+                "z": 2
+            },
+            "layer": 3,
+            "rotation": 0,
+            "visualHeight": 6.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Crown-5-1-56",
+            "state": 6,
+            "assetId": "SM_Roof_Gable",
+            "family": "Roof",
+            "cell": {
+                "x": 5,
+                "y": 1,
+                "z": 2
+            },
+            "layer": 3,
+            "rotation": 90,
+            "visualHeight": 3.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Crown-0-3-57",
+            "state": 7,
+            "assetId": "SM_Tower_Round_Battlement",
+            "family": "Tower",
+            "cell": {
+                "x": 0,
+                "y": 2,
+                "z": 0
+            },
+            "layer": 3,
+            "rotation": 0,
+            "visualHeight": 6.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Crown-6-3-58",
+            "state": 6,
+            "assetId": "SM_Roof_Pyramid",
+            "family": "Roof",
+            "cell": {
+                "x": 6,
+                "y": 2,
+                "z": 0
+            },
+            "layer": 3,
+            "rotation": 0,
+            "visualHeight": 6.0,
+            "offset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-2-1-59",
+            "state": 9,
+            "assetId": "SM_Nature_FlowersGrass",
+            "family": "Nature",
+            "cell": {
+                "x": 2,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 4,
+            "rotation": 0,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.5199999809265137,
+                "y": -0.5199999809265137
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-4-1-60",
+            "state": 9,
+            "assetId": "SM_Nature_Rocks",
+            "family": "Nature",
+            "cell": {
+                "x": 4,
+                "y": 0,
+                "z": 2
+            },
+            "layer": 4,
+            "rotation": 180,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.5400000214576721,
+                "y": -0.699999988079071
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-0-2-61",
+            "state": 9,
+            "assetId": "SM_Nature_Bush",
+            "family": "Nature",
+            "cell": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 4,
+            "rotation": 90,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 1.1200000047683716,
+                "y": -0.9100000262260437
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-1-2-62",
+            "state": 9,
+            "assetId": "SM_Nature_FlowersGrass",
+            "family": "Nature",
+            "cell": {
+                "x": 1,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 4,
+            "rotation": 180,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.25,
+                "y": -0.44999998807907107
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-5-2-63",
+            "state": 9,
+            "assetId": "SM_Nature_TreeBroad",
+            "family": "Nature",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 4,
+            "rotation": 180,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": 0.36000001430511477,
+                "y": 0.3400000035762787
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-5-2-64",
+            "state": 9,
+            "assetId": "SM_Nature_Bush",
+            "family": "Nature",
+            "cell": {
+                "x": 5,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 4,
+            "rotation": 180,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": -0.5600000023841858,
+                "y": -0.7699999809265137
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-6-2-65",
+            "state": 9,
+            "assetId": "SM_Nature_FlowersGrass",
+            "family": "Nature",
+            "cell": {
+                "x": 6,
+                "y": 0,
+                "z": 1
+            },
+            "layer": 4,
+            "rotation": 270,
+            "visualHeight": 0.0,
+            "offset": {
+                "x": -1.350000023841858,
+                "y": 0.6200000047683716
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-3-3-66",
+            "state": 8,
+            "assetId": "SM_Prop_Banner",
+            "family": "Decoration",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 4,
+            "rotation": 0,
+            "visualHeight": 1.3700000047683716,
+            "offset": {
+                "x": -1.4800000190734864,
+                "y": -0.33000001311302187
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-3-3-67",
+            "state": 8,
+            "assetId": "SM_Prop_Lantern",
+            "family": "Decoration",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 4,
+            "rotation": 0,
+            "visualHeight": 1.440000057220459,
+            "offset": {
+                "x": -1.0199999809265137,
+                "y": -0.5099999904632568
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-3-3-68",
+            "state": 8,
+            "assetId": "SM_Prop_Banner",
+            "family": "Decoration",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 4,
+            "rotation": 0,
+            "visualHeight": 1.3700000047683716,
+            "offset": {
+                "x": 1.4800000190734864,
+                "y": -0.33000001311302187
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        },
+        {
+            "instanceId": "Detail-3-3-69",
+            "state": 8,
+            "assetId": "SM_Prop_Lantern",
+            "family": "Decoration",
+            "cell": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+            },
+            "layer": 4,
+            "rotation": 0,
+            "visualHeight": 1.440000057220459,
+            "offset": {
+                "x": 1.0199999809265137,
+                "y": -0.5099999904632568
+            },
+            "isProtected": false,
+            "fromLegacy": false,
+            "legacyId": 0
+        }
+    ],
+    "protectedCells": []
+}

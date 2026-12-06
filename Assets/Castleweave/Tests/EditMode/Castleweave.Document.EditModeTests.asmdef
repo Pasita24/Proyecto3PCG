@@ -1,0 +1,6 @@
+{
+    "name": "Castleweave.Document.EditModeTests",
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}

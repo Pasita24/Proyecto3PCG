@@ -111,6 +111,9 @@ namespace Castleweave
         {
         }
 
+        public CWPlacement WithOffset(string targetLayer, Vector3 translation) =>
+            new CWPlacement(id, targetLayer, prefab, position + translation, rotation, overrideMeshes);
+
         public void Apply(GameObject instance)
         {
             instance.name = id;
