@@ -21,8 +21,12 @@ namespace CastlePCG.Editor
         private CastleEvaluationResult currentEvaluation;
         private readonly CastleGenerationCache optimizationCache = new CastleGenerationCache();
 
-        private CastleDocument[] ReadCorpus() =>
-            target.Corpus.Select(example => CastleDocumentJson.Load(example.text, target.Catalog)).ToArray();
+        private CastleDocument[] ReadCorpus()
+        {
+            training ??= CastleTrainingLibrary.Read(target.Corpus, target.Catalog);
+            return corpusIndex == 0 ? training : corpusIndex == 1 ? training.Take(target.Corpus.Length).ToArray() :
+                new[] { training[Mathf.Clamp(corpusIndex - 2, 0, training.Length - 1)] };
+        }
 
         private void DrawOptimization()
         {
@@ -175,7 +179,7 @@ namespace CastlePCG.Editor
             {
                 alternatives = alternativeCount, maxAttempts = attemptLimit, budgetSeconds = optimizationBudget,
                 seed = seed, level = level, algorithm = algorithm, intensity = intensity, layer = layer,
-                coordinated = coordinated, passes = passes, region = useRegion ? region : null
+                coordinated = coordinated, passes = passes, region = useRegion ? region : null, procedural = procedural.Copy()
             };
             optimization = new CastleOptimizationService(target.Read(), target.Catalog, ReadCorpus(),
                 evaluationSettings, options, optimizationCache);

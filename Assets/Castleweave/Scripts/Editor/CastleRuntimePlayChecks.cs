@@ -288,6 +288,35 @@ namespace CastlePCG.Editor
             yield return Shot("14_Final_Three_Quarter");
         }
 
+        public static IEnumerator Procedural4H()
+        {
+            yield return Load();
+            var player = Player;
+            var original = Castle4HChecks.Base(Castle4HChecks.Corpus().First(e => e.Id.StartsWith("H03")), true);
+            string confirmed = CastleDocumentJson.Save(original);
+            player.Import(confirmed);
+            var options = new CastleOptimizationOptions
+            {
+                level = original.Levels - 1, seed = 11, coordinated = true,
+                passes = CastlePasses.Upper | CastlePasses.Crown | CastlePasses.Detail,
+                procedural = CastleProceduralSettings.For(CastleStyle.GrandFortress)
+            };
+            player.Generate(options, 0, false);
+            yield return UntilDone(player);
+            Check(player.HasPreview && CastleDocumentJson.Save(player.Document) == confirmed, "4H preview and confirmed.");
+            Check(player.Active.Elements.Any(e => e.layer == CastleLayer.Upper) &&
+                player.Active.Elements.Any(e => e.layer == CastleLayer.Detail && e.derived), "Runtime preview includes Upper and Detail.");
+            player.Accept();
+            var accepted = CastleDocumentJson.Save(player.Document);
+            Check(accepted != confirmed, "4H acceptance.");
+            player.Undo();
+            Check(CastleDocumentJson.Save(player.Document) == confirmed, "4H undo.");
+            player.Redo();
+            Check(CastleDocumentJson.Save(player.Document) == accepted, "4H redo.");
+            Castle4HChecks.UpperPhysical(player.Document);
+            Castle4HChecks.DetailPhysical(player.Document);
+        }
+
         private static void Paint(CastleRuntimeSession player, Vector3Int first, Vector3Int? last = null)
         {
             Check(player.StartPointer(first), "Could not start gesture.");

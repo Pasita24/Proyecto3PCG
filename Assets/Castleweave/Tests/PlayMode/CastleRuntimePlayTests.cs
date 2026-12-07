@@ -13,6 +13,8 @@ namespace CastlePCG.Tests
         [UnityTest] public IEnumerator ConstructionAndPersistence() => Check(nameof(ConstructionAndPersistence));
         [UnityTest] public IEnumerator GenerationAndOptimization() => Check(nameof(GenerationAndOptimization));
 
+        [UnityTest] public IEnumerator Procedural4H() => Check(nameof(Procedural4H));
+
         private static IEnumerator Check(string name)
         {
             var host = Type.GetType("CastlePCG.Editor.CastleRuntimePlayChecks, Assembly-CSharp-Editor", true);

@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Path_02
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9ef6ea55008b23743afa71cca3ffe60e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -17,8 +17,7 @@ Material:
   m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -50,6 +49,10 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Mark:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -98,27 +101,43 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
+    - _Family: 0
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _Glow: 0
+    - _Grout: 0.068
+    - _Height: 3
     - _Metallic: 0
+    - _Moss: 0.16
+    - _MossHeight: 2.4
+    - _Motif: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
+    - _Pulse: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+    - _Roughness: 0.85
     - _Smoothness: 0.13
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+    - _Variation: 0.22
+    - _Wear: 0.38
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.84705883, g: 0.78431374, b: 0.67058825, a: 1}
+    - _Accent: {r: 0.6403074, g: 0.596022, b: 0.5007561, a: 1}
+    - _BaseColor: {r: 0.7512157, g: 0.6864314, b: 0.5706667, a: 1}
     - _Color: {r: 0.84705883, g: 0.78431374, b: 0.67058825, a: 1}
+    - _Emission: {r: 0.7512157, g: 0.6864314, b: 0.5706667, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Mortar: {r: 0.50438905, g: 0.49165806, b: 0.41728002, a: 1}
+    - _MossColor: {r: 0.44705883, g: 0.53333336, b: 0.28627452, a: 1}
+    - _Pattern: {r: 0.51, g: 0.39, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

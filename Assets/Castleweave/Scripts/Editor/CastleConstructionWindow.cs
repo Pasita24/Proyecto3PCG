@@ -85,6 +85,7 @@ namespace CastlePCG.Editor
 
         private void Reload()
         {
+            training = null;
             ReleaseDrag();
             doc = null;
             region = null;
@@ -239,8 +240,37 @@ namespace CastlePCG.Editor
 
         private CWModule Module() => target.Catalog.Require(variant == AutoWall ? "SM_Wall_End" : variant);
 
+        [SerializeField] private CastleProceduralSettings procedural = CastleProceduralSettings.For(CastleStyle.CompactCastle);
+        [SerializeField] private bool showProcedural;
+        [SerializeField] private int corpusIndex;
+        private CastleDocument[] training;
+
         private void DrawGeneration()
         {
+            var style = (CastleStyle)EditorGUILayout.EnumPopup("Perfil procedural", procedural.style);
+            if (style != procedural.style)
+            {
+                procedural = CastleProceduralSettings.For(style);
+                intensity = procedural.InitialHybrid;
+                evaluationSettings.profile = procedural.EvaluationProfile;
+            }
+            training ??= CastleTrainingLibrary.Read(target.Corpus, target.Catalog);
+            var names = new[] { "Completo", "Histórico" }.Concat(training.Select(e => e.Id)).ToArray();
+            corpusIndex = EditorGUILayout.Popup("Corpus", Mathf.Clamp(corpusIndex, 0, names.Length - 1), names);
+            showProcedural = EditorGUILayout.Foldout(showProcedural, "Alturas, decoración y entrenamiento", true);
+            if (showProcedural)
+            {
+                procedural.maximumUpperLevel = EditorGUILayout.IntSlider("Último piso Upper", procedural.maximumUpperLevel, 0, 24);
+                procedural.heightPreference = EditorGUILayout.Slider("Preferencia de altura", procedural.heightPreference, 0, 2);
+                procedural.architectureDensity = EditorGUILayout.Slider("Densidad arquitectónica", procedural.architectureDensity, .1f, 2);
+                procedural.decorationDensity = EditorGUILayout.Slider("Densidad decorativa", procedural.decorationDensity, 0, 2);
+                if (GUILayout.Button("Añadir confirmado al corpus local")) Run(() =>
+                {
+                    message = "Ejemplo guardado: " + CastleTrainingLibrary.SaveExample(target.Read(), target.Catalog);
+                    training = null;
+                });
+                if (GUILayout.Button("Recargar corpus")) training = null;
+            }
             algorithm = (PCGAlgorithm)EditorGUILayout.EnumPopup("Algoritmo", algorithm);
             seed = EditorGUILayout.IntField("Semilla", seed);
             if (algorithm == PCGAlgorithm.Hybrid) intensity = EditorGUILayout.Slider("Intensidad Hybrid", intensity, 0, 1);
@@ -250,7 +280,7 @@ namespace CastlePCG.Editor
                 passes = (CastlePasses)EditorGUILayout.EnumFlagsField("Pasadas", passes);
                 EditorGUILayout.LabelField("Pisos coordinados", $"0 a {level}");
             }
-            EditorGUILayout.HelpBox("Upper puede conservar el contenido si falla el paso. Detail se conserva en la pasada coordinada.", MessageType.None);
+            EditorGUILayout.HelpBox("Upper exige un STACK válido. Detail aprende en césped, fachadas y cubiertas con anclajes disponibles.", MessageType.None);
 
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -279,8 +309,10 @@ namespace CastlePCG.Editor
             if (bounds is CastleRegion b)
                 bounds = new CastleRegion(new Vector3Int(b.Min.x, start, b.Min.z), new Vector3Int(b.Max.x, start, b.Max.z));
             var request = new CastleGenerationRequest(target.Read(), algorithm, seed, layer, start, bounds,
-                !bounds.HasValue, hybridIntensity: intensity);
-            var corpus = target.Corpus.Select(asset => CastleDocumentJson.Load(asset.text, target.Catalog));
+                !bounds.HasValue, hybridIntensity: intensity) { Procedural = procedural.Copy(), RespectVariantPins = true };
+            var corpus = ReadCorpus();
+            optimizationCache.Prepare(target.Catalog, corpus);
+            request.DomainCache = optimizationCache;
             proposal = coordinated ? session.ProposeCoordinated(request, target.Catalog, corpus, passes, level)
                 : session.Propose(request, target.Catalog, corpus);
             message = (proposal.Success ? $"Propuesta: {proposal.ChangedCells.Count} celdas. " : "Generación fallida. ") +

@@ -108,6 +108,13 @@ namespace CastlePCG.Documents
             }
             if (issues.Any(i => i.IsError)) return issues;
 
+            var byId = doc.Elements.ToDictionary(e => e.instanceId, StringComparer.Ordinal);
+            foreach (var detail in doc.Elements.Where(e => !string.IsNullOrEmpty(e.hostId)))
+                if (detail.layer != CastleLayer.Detail || string.IsNullOrEmpty(detail.anchor) ||
+                    !byId.TryGetValue(detail.hostId, out var host) || host.cell != detail.cell ||
+                    host.layer is not (CastleLayer.Architecture or CastleLayer.Upper or CastleLayer.Crown))
+                    issues.Add(new CastleIssue(CastleIssueCode.InvalidElement, true,
+                        "El detalle vinculado necesita su anfitrión en la misma celda.", detail.cell));
             var byCell = doc.Elements.ToLookup(item => item.cell);
             foreach (var item in doc.Elements)
             {

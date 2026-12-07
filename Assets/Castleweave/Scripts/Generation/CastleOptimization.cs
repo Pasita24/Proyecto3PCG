@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -17,8 +17,14 @@ namespace CastlePCG.Generation
         public CastlePasses passes = CastlePasses.All;
         public bool coordinated;
         public CastleRegion? region;
+        public CastleProceduralSettings procedural;
 
-        internal CastleOptimizationOptions Copy() => (CastleOptimizationOptions)MemberwiseClone();
+        internal CastleOptimizationOptions Copy()
+        {
+            var copy = (CastleOptimizationOptions)MemberwiseClone();
+            copy.procedural = procedural?.Copy();
+            return copy;
+        }
 
         internal bool Allows(CastleElement element)
         {
@@ -31,8 +37,9 @@ namespace CastlePCG.Generation
                 CastleLayer.Ground => c.y == 0 && passes.HasFlag(CastlePasses.Ground),
                 CastleLayer.Architecture => c.y == 0 && passes.HasFlag(CastlePasses.Architecture),
                 CastleLayer.Upper => c.y >= 1 && c.y <= (passes.HasFlag(CastlePasses.Crown) ? level - 1 : level)
-                    && passes.HasFlag(CastlePasses.Upper),
+                    && (procedural == null || c.y <= procedural.maximumUpperLevel) && passes.HasFlag(CastlePasses.Upper),
                 CastleLayer.Crown => c.y > 0 && c.y <= level && passes.HasFlag(CastlePasses.Crown),
+                CastleLayer.Detail => procedural != null && c.y <= level && passes.HasFlag(CastlePasses.Detail),
                 _ => false
             };
         }
@@ -160,7 +167,7 @@ namespace CastlePCG.Generation
             if (bounds is CastleRegion r)
                 bounds = new CastleRegion(new Vector3Int(r.Min.x, level, r.Min.z), new Vector3Int(r.Max.x, level, r.Max.z));
             var request = new CastleGenerationRequest(working, options.algorithm, seed, options.layer, level,
-                bounds, !bounds.HasValue, hybridIntensity: options.intensity) { DomainCache = cache, RespectVariantPins = true };
+                bounds, !bounds.HasValue, hybridIntensity: options.intensity) { DomainCache = cache, RespectVariantPins = true, Procedural = options.procedural };
             var proposal = options.coordinated ? CastleLayerCoordinator.Generate(request, catalog, corpus, options.passes, options.level)
                 : CastleDocumentGenerator.Generate(request, catalog, corpus);
             string diagnostic = string.Join(" | ", proposal.Diagnostics);
@@ -249,10 +256,11 @@ namespace CastlePCG.Generation
 
     public sealed class CastleGenerationCache
     {
-        private readonly Dictionary<CastleLayer, CastleGenerationDomain> domains =
-            new Dictionary<CastleLayer, CastleGenerationDomain>();
+        private readonly Dictionary<(CastleLayer layer, bool contextualUpper), CastleGenerationDomain> domains =
+            new Dictionary<(CastleLayer, bool), CastleGenerationDomain>();
         private CWCatalog catalog;
         private string fingerprint;
+        private CastleLayerPatterns patterns;
 
         public void Prepare(CWCatalog assets, IEnumerable<CastleDocument> corpus)
         {
@@ -262,14 +270,20 @@ namespace CastlePCG.Generation
             catalog = assets;
             fingerprint = signature;
             domains.Clear();
+            patterns = null;
         }
 
-        internal CastleGenerationDomain Get(CWCatalog assets, IEnumerable<CastleDocument> corpus, CastleLayer layer)
+        internal CastleLayerPatterns GetPatterns(CWCatalog assets, IEnumerable<CastleDocument> corpus) =>
+            patterns ??= new CastleLayerPatterns(corpus, assets);
+
+        internal CastleGenerationDomain Get(CWCatalog assets, IEnumerable<CastleDocument> corpus, CastleLayer layer,
+            bool contextualUpper = false)
         {
-            if (!domains.TryGetValue(layer, out var domain))
+            var key = (layer, contextualUpper);
+            if (!domains.TryGetValue(key, out var domain))
             {
-                domain = CastleGenerationDomain.Train(assets, corpus, layer);
-                domains.Add(layer, domain);
+                domain = CastleGenerationDomain.Train(assets, corpus, layer, contextualUpper);
+                domains.Add(key, domain);
             }
             return domain;
         }

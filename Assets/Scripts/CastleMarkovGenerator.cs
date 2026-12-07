@@ -146,7 +146,7 @@ namespace CastlePCG
                             for (int t = 0; t < tileCount; t++)
                             {
                                 rules.Spend();
-                                if (model.Frequencies[t] == 0 || !rules.Allows(idx,t)) continue;
+                                if ((!rules.IncludeUnobservedTiles && model.Frequencies[t] == 0) || !rules.Allows(idx,t)) continue;
                                 bool valid = true;
                                 for (int j = 0; valid && j < neighbors.Count; j++)
                                 {
@@ -157,7 +157,7 @@ namespace CastlePCG
                                     {
                                         valid = false;
                                         for (int next = 0; !valid && next < tileCount; next++)
-                                            if (model.Frequencies[next] > 0 && rules.Allows(n,next))
+                                            if ((rules.IncludeUnobservedTiles || model.Frequencies[next] > 0) && rules.Allows(n,next))
                                                 valid = rules.Pair(direction,t,next);
                                     }
                                 }
@@ -224,6 +224,13 @@ namespace CastlePCG
                             }
                         }
 
+                        if (rules?.WeightPolicy != null)
+                        {
+                            var observations = new List<(int Direction,int State)>(contextDirs.Count);
+                            for (int c = 0; c < contextDirs.Count; c++)
+                                observations.Add((contextDirs[c], contextTiles[c]));
+                            probs = rules.WeightPolicy(new Vector3Int(x, y, z), candidates, observations, model, probs);
+                        }
                         int chosen = rules == null ? SampleDistribution(probs, rng) :
                             CastleWFCGenerator.ChooseWeighted(candidates,probs,rng);
                         workingIndices[idx] = chosen;

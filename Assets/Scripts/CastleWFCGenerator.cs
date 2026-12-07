@@ -96,7 +96,7 @@ namespace CastlePCG
             var availableTiles = new List<int>();
             for (int t = 0; t < tileCount; t++)
             {
-                if (model.Frequencies[t] > 0)
+                if (model.Frequencies[t] > 0 || rules?.IncludeUnobservedTiles == true)
                     availableTiles.Add(t);
             }
 
@@ -334,7 +334,7 @@ namespace CastlePCG
 
                     for (int s = 0; s < sourceDomain.Count; s++)
                     {
-                        if (model.IsCompatible(arc.direction, sourceDomain[s], candidate) &&
+                        if ((rules?.RequireObservedPairs == false || model.IsCompatible(arc.direction, sourceDomain[s], candidate)) &&
                             (rules == null || rules.Pair(arc.direction,sourceDomain[s],candidate)))
                         {
                             supported = true;

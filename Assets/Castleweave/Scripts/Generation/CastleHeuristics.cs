@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using CastlePCG.Documents;
@@ -318,15 +318,23 @@ namespace CastlePCG.Generation
             var heights = structure.Where(e => e.layer != CastleLayer.Detail).GroupBy(e => (e.cell.x, e.cell.z))
                 .Select(column => column.Max(e => e.cell.y)).Distinct().Count();
             float score = 100 * (.65f * semantic + .35f * variation);
+            var activeDetails = doc.Elements.Where(e => e.layer == CastleLayer.Detail).ToArray();
+            float detailPerCell = activeDetails.Length / (float)(doc.Width * doc.Depth);
+            if (settings.detailVariety) score *= 1 - .3f * Mathf.Clamp01((detailPerCell - 1.25f) / 1.25f);
             if (settings.verticalVariety && doc.Levels > 1 && structure.Any(e => e.cell.y > 0))
+            {
+                int tallest = structure.Max(e => e.cell.y);
+                int heightGoal = settings.profile == CastleProfile.Compact ? 3 : 4;
                 score = .9f * score + 10 * Mathf.Clamp01(heights / 2f);
+                score *= 1 - .2f * Mathf.Clamp01((tallest - heightGoal) / 3f);
+            }
             return new CastleHeuristicScore(CastleHeuristicKind.Variety,
                 structure.Length == 0 ? (float?)null : score,
                 structure.Length == 0 ? "Sin piezas en las capas habilitadas." :
                 "Diversidad de Simpson normalizada con metas de tres estados y cuatro variantes, acotadas al tamaño de la muestra.",
                 new Dictionary<string, float> { ["Piezas"] = structure.Length, ["Estados"] = types.Length,
                     ["Familias"] = structure.Select(e => e.family).Distinct().Count(), ["Variantes"] = variants.Length,
-                    ["Alturas de columna"] = heights, ["Remates"] = structure.Where(e => e.layer == CastleLayer.Crown)
+                    ["Alturas de columna"] = heights, ["Detalles por celda basal"] = detailPerCell, ["Remates"] = structure.Where(e => e.layer == CastleLayer.Crown)
                         .Select(e => e.assetId).Distinct().Count(),
                     ["Variante dominante %"] = structure.Length == 0 ? 0 : 100f * variants.Max() / structure.Length });
         }

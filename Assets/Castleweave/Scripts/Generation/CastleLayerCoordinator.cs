@@ -31,6 +31,8 @@ namespace CastlePCG.Generation
                     throw new ArgumentException("Coordinated bounds must start at ground and end in an existing level.");
                 var examples=corpus.ToArray();
                 var working=request.Source.DeepCopy();
+                var patterns = request.Procedural == null ? null : request.DomainCache?.GetPatterns(catalog, examples) ??
+                    new CastleLayerPatterns(examples, catalog);
                 bool Execute(CastleLayer layer,int level,bool required)
                 {
                     CastleRegion? region=null;
@@ -39,7 +41,7 @@ namespace CastlePCG.Generation
                             new Vector3Int(bounds.Max.x,level,bounds.Max.z));
                     var stage=new CastleGenerationRequest(working,request.Algorithm,request.Seed,layer,level,
                         region,request.WholeLayer,request.MaxBacktracks,request.MaxChecks,request.MarkovAttempts,
-                        request.HybridIntensity) { CoordinatedContext=true, DomainCache=request.DomainCache, RespectVariantPins=request.RespectVariantPins };
+                        request.HybridIntensity) { CoordinatedContext=true, DomainCache=request.DomainCache, RespectVariantPins=request.RespectVariantPins, Procedural=request.Procedural, Patterns=patterns };
                     var output=CastleDocumentGenerator.Generate(stage,catalog,examples);
                     result.Attempts+=output.Attempts;
                     result.Backtracks+=output.Backtracks;
@@ -52,7 +54,7 @@ namespace CastlePCG.Generation
                         result.EditableCells+=output.EditableCells;
                         result.UnobservedTransitions+=output.UnobservedTransitions;
                         Include(result,output.ChangedCells);
-                        result.diagnostics.Add($"{layer} L{level}: {output.ChangedCells.Count} changes, seed {output.EffectiveSeed}.");
+                        result.diagnostics.Add($"{layer} L{level}: {output.ChangedCells.Count} changes, seed {output.EffectiveSeed}, {output.ElapsedMs:F2} ms.");
                         return true;
                     }
                     result.diagnostics.Add($"{layer} L{level}: {(required ? "transaction aborted" : "existing content retained")} — " +
@@ -68,13 +70,26 @@ namespace CastlePCG.Generation
                 if((passes & CastlePasses.Ground)!=0 && !Execute(CastleLayer.Ground,0,true)) return result;
                 if((passes & CastlePasses.Architecture)!=0 && !Execute(CastleLayer.Architecture,0,true)) return result;
                 int upperLimit=(passes & CastlePasses.Crown)!=0 ? lastLevel-1 : lastLevel;
+                if (request.Procedural != null) upperLimit = Math.Min(upperLimit, request.Procedural.maximumUpperLevel);
                 if((passes & CastlePasses.Upper)!=0)
                     for(int level=1;level<=upperLimit;level++)
                         Execute(CastleLayer.Upper,level,false);
                 if((passes & CastlePasses.Crown)!=0)
-                    AddCrowns(working,catalog,request.Region,lastLevel,result);
+                {
+                    var stageTimer = Stopwatch.StartNew();
+                    if (patterns == null) AddCrowns(working,catalog,request.Region,lastLevel,result);
+                    else CastleContextCrown.Generate(working, catalog, patterns, request, 1, lastLevel);
+                    result.diagnostics.Add($"Crown: {stageTimer.Elapsed.TotalMilliseconds:F2} ms.");
+                }
                 if((passes & CastlePasses.Detail)!=0)
-                    result.diagnostics.Add("Detail: existing items retained; no trained footprint/attachment model.");
+                {
+                    var stageTimer = Stopwatch.StartNew();
+                    if (patterns == null)
+                        result.diagnostics.Add("Detail: existing items retained; no trained footprint/attachment model.");
+                    else CastleContextDecoration.Generate(working, catalog, patterns, request, 0, lastLevel);
+                    result.diagnostics.Add($"Detail: {stageTimer.Elapsed.TotalMilliseconds:F2} ms.");
+                }
+                if (patterns != null) CastleDocumentGenerator.RecordChanges(request.Source, working, result);
                 result.Candidate=working;
             }
             catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)

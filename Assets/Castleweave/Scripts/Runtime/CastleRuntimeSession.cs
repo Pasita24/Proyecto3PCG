@@ -30,6 +30,7 @@ namespace CastlePCG.Runtime
         private readonly CastleGenerationCache cache = new CastleGenerationCache();
         private CastleDocument confirmed, working, candidate;
         private CastleDocument[] corpus;
+        private CastleDocument[] expandedCorpus;
         private CastleRuntimeView world;
         private CastleRuntimeUI ui;
         private Camera cameraView;
@@ -76,7 +77,14 @@ namespace CastlePCG.Runtime
         public CastleEvaluationResult Evaluation => search?.Original ?? evaluation;
         public CastleHeuristicSettings Settings { get; private set; }
         public CastleOrbit OrbitCamera => orbit;
-        public string[] CorpusChoices => new[] { "Corpus completo" }.Concat(corpus.Select(d => d.Id)).ToArray();
+        public string[] CorpusChoices => new[] { "Completo", "Histórico" }.Concat(expandedCorpus.Select(d => d.Id)).ToArray();
+
+        public void AddTrainingExample()
+        {
+            string id = CastleTrainingLibrary.SaveExample(confirmed, Catalog);
+            expandedCorpus = CastleTrainingLibrary.Read(configuration.Corpus, Catalog);
+            Say("Ejemplo añadido: " + id);
+        }
         public Texture2D Thumbnail(string id) => thumbnails?.FirstOrDefault(t => t && t.name == id);
         public bool PointerBlocked(Vector2 p) => ui?.Blocks(p) ?? true;
 
@@ -92,6 +100,7 @@ namespace CastlePCG.Runtime
         {
             confirmed = configuration.Read();
             corpus = configuration.Corpus.Select(t => CastleDocumentJson.Load(t.text, Catalog)).ToArray();
+            expandedCorpus = CastleTrainingLibrary.Read(configuration.Corpus, Catalog);
             cameraView = orbit.GetComponent<Camera>();
             module = Catalog.Require("SM_Wall_End");
             Settings = initialHeuristics.Copy();
@@ -342,12 +351,13 @@ namespace CastlePCG.Runtime
             Refresh();
         }
 
-        private CastleDocument[] Corpus(int index) => index <= 0 ? corpus : new[] { corpus[index - 1] };
+        private CastleDocument[] Corpus(int index, bool expanded) => !expanded || index == 1 ? corpus :
+            index <= 0 ? expandedCorpus : new[] { expandedCorpus[index - 2] };
 
         public void Evaluate(int corpusIndex)
         {
             if (Busy) return;
-            evaluation = CastleHeuristicEvaluator.Evaluate(confirmed, Catalog, Settings, Corpus(corpusIndex));
+            evaluation = CastleHeuristicEvaluator.Evaluate(confirmed, Catalog, Settings, Corpus(corpusIndex, true));
             Refresh();
         }
 
@@ -358,7 +368,7 @@ namespace CastlePCG.Runtime
             var source = confirmed;
             var settings = Settings.Copy();
             var requested = options.Copy();
-            var examples = Corpus(corpusIndex);
+            var examples = Corpus(corpusIndex, requested.procedural != null);
             int requestLevel = requested.coordinated ? 0 : requested.level;
             CastleRegion? AtLevel(CastleRegion? bounds) => bounds is CastleRegion r
                 ? new CastleRegion(new Vector3Int(r.Min.x, requestLevel, r.Min.z), new Vector3Int(r.Max.x, requestLevel, r.Max.z))
@@ -375,14 +385,14 @@ namespace CastlePCG.Runtime
                 var region = AtLevel(requested.region);
                 var request = new CastleGenerationRequest(source, requested.algorithm, requested.seed, requested.layer,
                     requestLevel, region, !region.HasValue, hybridIntensity: requested.intensity)
-                    { RespectVariantPins = true, DomainCache = cache };
+                    { RespectVariantPins = true, DomainCache = cache, Procedural = requested.procedural };
                 cache.Prepare(Catalog, examples);
                 var result = requested.coordinated ? proposals.ProposeCoordinated(request, Catalog, examples,
                     requested.passes, requested.level) : proposals.Propose(request, Catalog, examples);
                 candidate = proposals.Preview;
                 changed = result.ChangedCells;
                 Say((result.Success ? $"Propuesta · {changed.Count} celdas · {result.ElapsedMs:F1} ms" :
-                    "Sin solución en el ámbito solicitado.") + " " + string.Join(" ", result.Diagnostics.Take(3)));
+                    "Sin solución en el ámbito solicitado.") + " " + string.Join(" ", result.Diagnostics.Where(d => !d.StartsWith("Inherited:", StringComparison.Ordinal) && !d.StartsWith("Inherited fixed", StringComparison.Ordinal)).Take(8)));
             };
             pendingFrame = Time.frameCount + 2;
             Say("Preparando generación…");

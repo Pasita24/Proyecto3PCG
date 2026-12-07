@@ -28,6 +28,9 @@ namespace CastlePCG.Documents
         public bool isProtected;
         public bool variantPinned; // Explicit manual placement, preserved by optimization.
         public bool autoWall; // Opt in to local variant adaptation.
+        public bool derived;
+        public string hostId;
+        public string anchor;
         public bool fromLegacy;
         public int legacyId;
     }

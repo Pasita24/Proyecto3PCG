@@ -98,10 +98,10 @@ namespace CastlePCG.Editor
             return sun;
         }
 
-        private static Texture2D[] RenderIcons(CWCatalog catalog)
+        internal static Texture2D[] RenderIcons(CWCatalog catalog, bool force = false)
         {
             Directory.CreateDirectory(Icons);
-            if (catalog.modules.All(m => File.Exists($"{Icons}/{m.id}.png")))
+            if (!force && catalog.modules.All(m => File.Exists($"{Icons}/{m.id}.png")))
             {
                 AssetDatabase.Refresh();
                 return catalog.modules.Select(m => AssetDatabase.LoadAssetAtPath<Texture2D>($"{Icons}/{m.id}.png")).ToArray();

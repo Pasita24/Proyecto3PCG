@@ -30,6 +30,29 @@ namespace CastlePCG.Documents
             var existing = doc.At(cell, layer).ToArray();
             if (existing.Any(e => e.isProtected)) throw new InvalidOperationException("Elemento protegido.");
 
+            foreach (var replaced in existing) EnsureNoAttachments(doc, replaced);
+            CastleElement? crownToMove = null;
+            if (layer == CastleLayer.Upper && module != null)
+            {
+                var cap = doc.At(cell, CastleLayer.Crown).SingleOrDefault();
+                if (!string.IsNullOrEmpty(cap.instanceId))
+                {
+                    RequireMovableCrown(doc, cap);
+                    doc.Remove(cap.instanceId);
+                    crownToMove = cap;
+                }
+            }
+            if (layer == CastleLayer.Upper && module == null && doc.Contains(cell + Vector3Int.up))
+            {
+                var cap = doc.At(cell + Vector3Int.up, CastleLayer.Crown).SingleOrDefault();
+                if (!string.IsNullOrEmpty(cap.instanceId) && cap.derived)
+                {
+                    RequireMovableCrown(doc, cap);
+                    doc.Remove(cap.instanceId);
+                    crownToMove = cap;
+                }
+            }
+
             if (module == null)
             {
                 if (existing.Length == 0) throw new InvalidOperationException("La capa activa está vacía.");
@@ -53,6 +76,22 @@ namespace CastlePCG.Documents
                 }
             }
 
+            if (crownToMove is CastleElement moved)
+            {
+                moved.cell = module == null ? cell : cell + Vector3Int.up;
+                if (!doc.Contains(moved.cell) || doc.IsProtected(moved.cell) ||
+                    !Supported(doc, moved, catalog, true))
+                    throw new InvalidOperationException("El remate derivado no tiene un destino compatible.");
+                moved.visualHeight = moved.cell.y * doc.Grid.floor;
+                var crownModule = catalog.Require(moved.assetId);
+                var bounds = CastleContextGeometry.BoundsOf(doc, moved, crownModule);
+                if (doc.Elements.Any(e => e.layer != CastleLayer.Ground && e.cell != moved.cell + Vector3Int.down &&
+                    Math.Abs(e.cell.x - moved.cell.x) <= 2 && Math.Abs(e.cell.z - moved.cell.z) <= 2 &&
+                    catalog.Find(e.assetId) is CWModule obstacle &&
+                    CastleContextGeometry.Intersects(bounds, CastleContextGeometry.BoundsOf(doc, e, obstacle))))
+                    throw new InvalidOperationException("El remate derivado interseca otra pieza en su destino.");
+                doc.Add(moved, catalog);
+            }
             FinishEdit(source, doc, catalog, cell, requireVerticalPorts);
             return doc;
         }
@@ -64,6 +103,7 @@ namespace CastlePCG.Documents
             if (string.IsNullOrEmpty(item.instanceId) || string.IsNullOrEmpty(item.assetId))
                 throw new InvalidOperationException("No hay pieza con variante para girar.");
             var module = catalog.Require(item.assetId);
+            EnsureNoAttachments(source, item);
             var rotations = module.rotations.OrderBy(angle => angle).ToArray();
             if (rotations.Length <= 1) throw new InvalidOperationException("La pieza no tiene giros alternativos.");
             item.rotation = rotations[(Array.IndexOf(rotations, item.rotation) + 1) % rotations.Length];
@@ -75,6 +115,19 @@ namespace CastlePCG.Documents
                 throw new InvalidOperationException("El giro no conserva el soporte.");
             FinishEdit(source, copy, catalog, cell, requireVerticalPorts);
             return copy;
+        }
+
+        private static void EnsureNoAttachments(CastleDocument doc, CastleElement host)
+        {
+            if (doc.At(host.cell, CastleLayer.Detail).Any(e => e.hostId == host.instanceId))
+                throw new InvalidOperationException("Quita los accesorios vinculados antes de modificar su anfitrión.");
+        }
+
+        private static void RequireMovableCrown(CastleDocument doc, CastleElement crown)
+        {
+            if (!crown.derived || CastleContextGeometry.IsLocked(doc, crown, true))
+                throw new InvalidOperationException("El remate manual o fijado ocupa ese nivel.");
+            EnsureNoAttachments(doc, crown);
         }
 
         private static void FinishEdit(CastleDocument source, CastleDocument doc, CWCatalog catalog, Vector3Int cell,
@@ -110,20 +163,15 @@ namespace CastlePCG.Documents
                 return !strict || item.layer is not (CastleLayer.Upper or CastleLayer.Crown);
             if (!strict)
                 return doc.At(item.cell + Vector3Int.down).Any(b => CastleConnectivity.Supports(b.state));
-            if (item.layer == CastleLayer.Ground || catalog.Find(item.assetId) is not CWModule current) return false;
-            return doc.At(item.cell + Vector3Int.down).Any(b =>
-                b.layer is CastleLayer.Architecture or CastleLayer.Upper &&
-                CastleConnectivity.Supports(b.state) && catalog.Find(b.assetId) is CWModule support &&
-                (current.vertical.down == support.vertical.up &&
-                    current.vertical.down.StartsWith("STACK", StringComparison.Ordinal) ||
-                    item.state == CastleState.Wall && b.state == CastleState.Wall &&
-                    current.vertical.down == "OPEN" && support.vertical.up == "OPEN"));
+            if (item.layer == CastleLayer.Ground) return false;
+            return doc.At(item.cell + Vector3Int.down).Any(b => CastleContextGeometry.Supports(b, item, catalog));
         }
 
         private static void Adapt(CastleDocument doc, CWCatalog catalog, Vector3Int cell)
         {
             if (doc.IsProtected(cell)) return;
-            foreach (var wall in doc.At(cell).Where(e => e.state == CastleState.Wall && e.autoWall && !e.isProtected).ToArray())
+            foreach (var wall in doc.At(cell).Where(e => e.state == CastleState.Wall && e.autoWall && !e.isProtected &&
+                !doc.At(cell, CastleLayer.Detail).Any(detail => detail.hostId == e.instanceId)).ToArray())
             {
                 int mask = 0;
                 for (int d = 0; d < 4; d++)

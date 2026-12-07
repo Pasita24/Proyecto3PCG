@@ -8,6 +8,8 @@ namespace CastlePCG
     internal sealed class CastleSolverRules
     {
         public bool GlobalWeights = true;
+        public bool RequireObservedPairs = true;
+        public bool IncludeUnobservedTiles;
         public Func<int,int,int,bool> Geometry;
         public Func<int,int,bool> CellAllows;
         public Func<Vector3Int,IReadOnlyList<int>,IReadOnlyList<(int Direction,int State)>,

@@ -48,7 +48,7 @@ namespace CastlePCG.Generation
             Register(new CastleDomainState(null,0));
         }
 
-        public static CastleGenerationDomain Train(CWCatalog catalog, IEnumerable<CastleDocument> corpus, CastleLayer layer)
+        public static CastleGenerationDomain Train(CWCatalog catalog, IEnumerable<CastleDocument> corpus, CastleLayer layer, bool contextualUpper = false)
         {
             if (catalog == null || corpus == null) throw new ArgumentException("Catalog and corpus are required.");
             if (layer is not (CastleLayer.Ground or CastleLayer.Architecture or CastleLayer.Upper))
@@ -78,12 +78,15 @@ namespace CastlePCG.Generation
                     if (CastleDocumentValidation.Inspect(doc,catalog).Any(i=>i.IsError))
                         throw new ArgumentException("Invalid example: " + doc.Id);
                     var records = doc.Elements.Where(e=>e.layer==layer).ToArray();
-                    var levels = layer == CastleLayer.Upper ? records.Select(e=>e.cell.y).Distinct().OrderBy(y=>y) :
-                        Enumerable.Repeat(0,1);
+                    IEnumerable<int> levels = layer != CastleLayer.Upper ? Enumerable.Repeat(0,1) :
+                        contextualUpper ? doc.Elements.Where(e => e.layer is CastleLayer.Architecture or CastleLayer.Upper)
+                            .Select(e => e.cell.y + 1).Where(y => y < doc.Levels).Concat(records.Select(e => e.cell.y))
+                            .Where(y => y > 0).Distinct().OrderBy(y => y) :
+                        records.Select(e => e.cell.y).Distinct().OrderBy(y => y);
                     foreach (int level in levels)
                     {
                         var slice = records.Where(e=>e.cell.y==level).ToArray();
-                        if (slice.Length == 0) continue;
+                        if (slice.Length == 0 && !(contextualUpper && layer == CastleLayer.Upper)) continue;
                         for (int q = 0; q < 4; q++)
                             examples.Add(domain.Sample(doc,slice,catalog,q));
                     }

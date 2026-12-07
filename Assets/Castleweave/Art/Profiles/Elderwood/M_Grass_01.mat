@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Grass_01
+  m_Shader: {fileID: 4800000, guid: 9ef6ea55008b23743afa71cca3ffe60e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Mark:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Family: 6
+    - _Glow: 0
+    - _Grout: 0.068
+    - _Height: 3
+    - _Moss: 0.26
+    - _MossHeight: 2.4
+    - _Motif: 0
+    - _Pulse: 0
+    - _Roughness: 0.85
+    - _Variation: 0.22
+    - _Wear: 0.38
+    m_Colors:
+    - _Accent: {r: 0.4607059, g: 0.5057255, b: 0.33615687, a: 1}
+    - _BaseColor: {r: 0.4, g: 0.5254902, b: 0.33333334, a: 1}
+    - _Emission: {r: 0.4, g: 0.5254902, b: 0.33333334, a: 1}
+    - _Mortar: {r: 0.39200002, g: 0.44015688, b: 0.34133333, a: 1}
+    - _MossColor: {r: 0.40392157, g: 0.49803922, b: 0.2627451, a: 1}
+    - _Pattern: {r: 0.82, g: 0.37, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -26,6 +26,9 @@ namespace CastlePCG.Runtime
         private readonly Slider intensity;
         private readonly Toggle coordinated, region;
         private readonly DropdownField corpus;
+        private CastleProceduralSettings procedural = CastleProceduralSettings.For(CastleStyle.CompactCastle);
+        private readonly Slider verticalGrowth, detailDensity, architectureDensity;
+        private readonly IntegerField maxUpper;
         private readonly Foldout advanced, stages;
         private readonly VisualElement ranking;
         private readonly Dictionary<CastlePasses, Toggle> passes = new Dictionary<CastlePasses, Toggle>();
@@ -119,6 +122,28 @@ namespace CastlePCG.Runtime
             seed = Add(side, new IntegerField("Semilla") { value = owner.Document.Seed == 0 ? 11 : owner.Document.Seed });
             intensity = Add(side, new Slider("Intensidad Hybrid", 0, 1) { value = .65f, showInputField = true });
             corpus = Add(side, new DropdownField("Corpus", player.CorpusChoices.ToList(), 0));
+            var style = Add(side, new EnumField("Estilo procedural", procedural.style));
+            var tuning = Add(side, new Foldout { text = "Alturas, decoración y corpus", value = false });
+            verticalGrowth = Add(tuning, new Slider("Preferencia de altura", 0, 2) { value = procedural.heightPreference });
+            architectureDensity = Add(tuning, new Slider("Densidad arquitectónica", .1f, 2) { value = procedural.architectureDensity });
+            detailDensity = Add(tuning, new Slider("Densidad decorativa", 0, 2) { value = procedural.decorationDensity });
+            maxUpper = Add(tuning, new IntegerField("Último nivel Upper") { value = procedural.maximumUpperLevel });
+            Button(tuning, "Añadir confirmado al corpus", () =>
+            {
+                player.AddTrainingExample();
+                corpus.choices = player.CorpusChoices.ToList();
+            });
+            style.RegisterValueChangedCallback(e =>
+            {
+                procedural = CastleProceduralSettings.For((CastleStyle)e.newValue);
+                verticalGrowth.value = procedural.heightPreference;
+                detailDensity.value = procedural.decorationDensity;
+                architectureDensity.value = procedural.architectureDensity;
+                maxUpper.value = procedural.maximumUpperLevel;
+                intensity.value = procedural.InitialHybrid;
+                player.Settings.profile = procedural.EvaluationProfile;
+                side.Q<EnumField>("EvaluationProfile")?.SetValueWithoutNotify(player.Settings.profile);
+            });
             coordinated = ToggleField(side, "Pasadas coordinadas", false);
             stages = Add(side, new Foldout { text = "Capas coordinadas · base a piso activo" });
             foreach (var pass in new[] { CastlePasses.Ground, CastlePasses.Architecture, CastlePasses.Upper, CastlePasses.Crown, CastlePasses.Detail })
@@ -133,7 +158,7 @@ namespace CastlePCG.Runtime
             algorithmProgress.style.whiteSpace = WhiteSpace.Normal;
 
             Text(side, "Evaluación", 17, Ink);
-            var profile = Add(side, new EnumField("Perfil", player.Settings.profile));
+            var profile = Add(side, new EnumField("Perfil", player.Settings.profile) { name = "EvaluationProfile" });
             profile.RegisterValueChangedCallback(e => player.Settings.profile = (CastleProfile)e.newValue);
             count = Add(side, new IntegerField("Alternativas (1–10)") { value = 5 });
             var weightPanel = Add(side, new Foldout { text = "Pesos y opciones", value = false });
@@ -155,7 +180,7 @@ namespace CastlePCG.Runtime
             var decision = Row(side);
             accept = Button(decision, "Aceptar", player.Accept);
             reject = Button(decision, "Rechazar", player.Reject);
-            Text(side, "Upper puede conservar contenido. Detail coordinado conserva los accesorios.", 12, Ink)
+            Text(side, "Upper conserva el contenido ante contradicciones. Detail usa césped y anclajes aprendidos.", 12, Ink)
                 .style.whiteSpace = WhiteSpace.Normal;
 
             modalLayer = new VisualElement { name = "MenuModal" };
@@ -174,12 +199,16 @@ namespace CastlePCG.Runtime
             if (coordinated.value && activePasses == 0) throw new InvalidOperationException("Habilita al menos una capa coordinada.");
             int alternatives = Mathf.Clamp(count.value, 1, 10);
             count.SetValueWithoutNotify(alternatives);
+            procedural.heightPreference = verticalGrowth.value;
+            procedural.decorationDensity = detailDensity.value;
+            procedural.architectureDensity = architectureDensity.value;
+            procedural.maximumUpperLevel = Mathf.Clamp(maxUpper.value, 0, 24);
             player.Generate(new CastleOptimizationOptions
             {
                 algorithm = (PCGAlgorithm)algorithm.value, seed = seed.value, intensity = intensity.value,
                 layer = player.Layer, level = player.Level, coordinated = coordinated.value, passes = activePasses,
                 region = regionalRequest ? player.Selection : null, alternatives = alternatives,
-                maxAttempts = alternatives * 4, budgetSeconds = 5
+                maxAttempts = alternatives * 4, budgetSeconds = 5, procedural = procedural.Copy()
             }, corpus.index, optimizeRequest);
         }
 

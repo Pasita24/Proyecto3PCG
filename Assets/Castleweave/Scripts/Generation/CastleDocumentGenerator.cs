@@ -24,9 +24,11 @@ namespace CastlePCG.Generation
         public int MaxChecks { get; }
         public int MarkovAttempts { get; }
         public float HybridIntensity { get; }
+        public CastleProceduralSettings Procedural { get; set; }
+        internal CastleLayerPatterns Patterns { get; set; }
         internal bool CoordinatedContext { get; set; }
-        internal CastleGenerationCache DomainCache { get; set; }
-        internal bool RespectVariantPins { get; set; }
+        public CastleGenerationCache DomainCache { get; set; }
+        public bool RespectVariantPins { get; set; }
 
         public CastleGenerationRequest(CastleDocument source,PCGAlgorithm algorithm,int seed,CastleLayer layer,
             int level,CastleRegion? region,bool wholeLayer=false,int maxBacktracks=256,int maxChecks=2000000,
@@ -137,14 +139,73 @@ namespace CastlePCG.Generation
             {
                 ValidateRequest(request,catalog);
                 var source=request.Source.DeepCopy();
-                var domain=request.DomainCache?.Get(catalog,corpus,request.Layer) ?? CastleGenerationDomain.Train(catalog,corpus,request.Layer);
+                if (request.Procedural != null && request.Layer is CastleLayer.Crown or CastleLayer.Detail)
+                {
+                    if (request.Layer == CastleLayer.Crown && request.Level == 0)
+                        throw new ArgumentException("Crown requires a supported floor above ground.");
+                    var patterns = request.Patterns ?? request.DomainCache?.GetPatterns(catalog, corpus) ??
+                        new CastleLayerPatterns(corpus, catalog);
+                    if (request.Layer == CastleLayer.Crown)
+                        CastleContextCrown.Generate(source, catalog, patterns, request, request.Level, request.Level);
+                    else CastleContextDecoration.Generate(source, catalog, patterns, request, request.Level, request.Level);
+                    result.Candidate = source;
+                    result.EffectiveSeed = request.Seed;
+                    RecordChanges(request.Source, source, result);
+                    return result;
+                }
+                bool contextualUpper = request.Layer == CastleLayer.Upper && request.Procedural != null;
+                var domain=request.DomainCache?.Get(catalog,corpus,request.Layer,contextualUpper) ??
+                    CastleGenerationDomain.Train(catalog,corpus,request.Layer,contextualUpper);
                 var projection=new CastleGenerationProjection(source,request,catalog,domain,result);
+                if (contextualUpper && request.Level == 0) throw new ArgumentException("Upper requires a floor above ground.");
                 var rules=new CastleSolverRules
                 {
-                    Geometry=domain.GeometryAllows, CellAllows=projection.Allows,
-                    RemainingChecks=request.MaxChecks
+                    Geometry=projection.Geometry, CellAllows=projection.Allows,
+                    RemainingChecks=request.MaxChecks,
+                    RequireObservedPairs = !contextualUpper,
+                    IncludeUnobservedTiles = contextualUpper
                 };
-                if (request.Algorithm==PCGAlgorithm.Hybrid && request.HybridIntensity>0)
+                if (contextualUpper)
+                {
+                    var patterns = request.Patterns ?? request.DomainCache?.GetPatterns(catalog, corpus) ??
+                        new CastleLayerPatterns(corpus, catalog);
+                    var supports = source.Elements.Where(e => e.layer is CastleLayer.Architecture or CastleLayer.Upper)
+                        .ToDictionary(e => e.cell, e => e.assetId ?? "");
+                    rules.WeightPolicy = (position, ids, neighbors, model, global) =>
+                    {
+                        var cell = new Vector3Int(position.x, request.Level - 1, position.z);
+                        supports.TryGetValue(cell, out var below);
+                        double intensity = request.Algorithm == PCGAlgorithm.Markov ? 1 :
+                            request.Algorithm == PCGAlgorithm.Hybrid ? request.HybridIntensity : 0;
+                        var horizontal = intensity > 0 && request.Algorithm != PCGAlgorithm.Markov
+                            ? CastleHybridWeights.Blend(ids, neighbors, model, global, (float)intensity) : global;
+                        var weights = new double[global.Length];
+                        double horizontalMass = ids.Sum(id => horizontal[id]);
+                        int observed = below == null ? 0 : ids.Sum(id => patterns.Count("Upper", below, domain.States[id].Module?.id ?? ""));
+                        foreach (int id in ids)
+                        {
+                            double prior = horizontalMass > 0 ? horizontal[id] / horizontalMass : 1d / ids.Count;
+                            int count = below == null ? 0 : patterns.Count("Upper", below, domain.States[id].Module?.id ?? "");
+                            double support = observed == 0 ? prior : count / (double)observed;
+                            // Strengthen the support-conditioned prior without removing zero-weight alternatives.
+                            double vertical = observed == 0 ? prior : .85 * support + .15 * prior;
+                            weights[id] = (id == 0 ? 1 : request.Procedural.heightPreference) *
+                                ((1 - intensity * .25) * vertical + intensity * .25 * prior);
+                        }
+                        return weights;
+                    };
+                }
+                else if (request.Procedural != null && request.Layer == CastleLayer.Architecture)
+                    rules.WeightPolicy = (_, ids, neighbors, model, global) =>
+                    {
+                        var baseWeights = request.Algorithm == PCGAlgorithm.Hybrid && request.HybridIntensity > 0 ?
+                            CastleHybridWeights.Blend(ids, neighbors, model, global, request.HybridIntensity) : global;
+                        var weights = new double[global.Length];
+                        foreach (int id in ids)
+                            weights[id] = baseWeights[id] * (id == 0 ? 1 : request.Procedural.architectureDensity);
+                        return weights;
+                    };
+                else if (request.Algorithm==PCGAlgorithm.Hybrid && request.HybridIntensity>0)
                     rules.WeightPolicy = (_,domain,neighbors,model,global) =>
                         CastleHybridWeights.Blend(domain,neighbors,model,global,request.HybridIntensity);
                 int attempts=request.Algorithm==PCGAlgorithm.Markov ? request.MarkovAttempts : 1;
@@ -169,6 +230,7 @@ namespace CastlePCG.Generation
                     if (errors.Length>0)
                         throw new InvalidOperationException("Candidate data validation failed: " + string.Join("; ",errors.Select(e=>e.ToString())));
                     result.Candidate=candidate;
+                    if (request.Procedural != null) RecordChanges(request.Source, candidate, result);
                     result.EffectiveSeed=seed;
                     result.diagnostics.Add($"Accepted for preview after {i+1} attempt(s); effective seed {seed}.");
                     break;
@@ -183,6 +245,31 @@ namespace CastlePCG.Generation
             return result;
         }
 
+        internal static void RecordChanges(CastleDocument source, CastleDocument candidate, CastleDocumentProposal result)
+        {
+            var before = source.Elements.ToDictionary(e => e.instanceId, StringComparer.Ordinal);
+            var after = candidate.Elements.ToDictionary(e => e.instanceId, StringComparer.Ordinal);
+            var cells = new HashSet<Vector3Int>();
+            foreach (CastleLayer layer in Enum.GetValues(typeof(CastleLayer)))
+            {
+                var oldLayer = before.Values.Where(e => e.layer == layer).ToArray();
+                var newLayer = after.Values.Where(e => e.layer == layer).ToArray();
+                int removed = 0, added = 0, modified = 0, preserved = 0;
+                foreach (var e in oldLayer)
+                {
+                    if (!after.TryGetValue(e.instanceId, out var now) || now.layer != layer) { removed++; cells.Add(e.cell); }
+                    else if (!now.Equals(e)) { modified++; cells.Add(e.cell); cells.Add(now.cell); }
+                    else preserved++;
+                }
+                foreach (var e in newLayer)
+                    if (!before.TryGetValue(e.instanceId, out var old) || old.layer != layer) { added++; cells.Add(e.cell); }
+                result.diagnostics.Add($"{layer}: +{added}, ~{modified}, -{removed}, ={preserved}.");
+            }
+            result.changedCells.Clear();
+            result.changedCells.AddRange(cells.OrderBy(c => c.y).ThenBy(c => c.z).ThenBy(c => c.x));
+            result.Distribution = candidate.Elements.GroupBy(e => e.state.ToString()).ToDictionary(g => g.Key, g => g.Count());
+        }
+
         internal static void ValidateRequest(CastleGenerationRequest request,CWCatalog catalog)
         {
             var source=request.Source;
@@ -194,6 +281,12 @@ namespace CastlePCG.Generation
                 request.MaxChecks<1 || request.MaxChecks>8000000 || request.MarkovAttempts<1 || request.MarkovAttempts>64 ||
                 (long)source.Width*source.Depth>1024)
                 throw new ArgumentException("Invalid algorithm, floor, dimensions or search budget.");
+            if (request.Procedural is CastleProceduralSettings settings &&
+                (!(settings.heightPreference >= 0 && settings.heightPreference <= 2) ||
+                 !(settings.decorationDensity >= 0 && settings.decorationDensity <= 2) ||
+                 !(settings.architectureDensity >= .1f && settings.architectureDensity <= 2) ||
+                 settings.maximumUpperLevel < 0 || settings.maximumUpperLevel > 24))
+                throw new ArgumentException("Invalid procedural height, density or floor limit.");
             if (request.WholeLayer==request.Region.HasValue)
                 throw new ArgumentException("Choose an explicit whole-layer pass or one region.");
             if (request.Region is CastleRegion region &&

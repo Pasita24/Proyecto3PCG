@@ -16,6 +16,7 @@ namespace CastlePCG.Generation
         private readonly CastleGenerationDomain domain;
         private readonly CastleElement?[] original;
         private readonly bool[,] allowed;
+        private readonly ILookup<Vector3Int, CastleElement> natural;
         public CastleMapData Work { get; }
 
         public CastleGenerationProjection(CastleDocument source,CastleGenerationRequest request,CWCatalog catalog,
@@ -28,6 +29,10 @@ namespace CastlePCG.Generation
             original=new CastleElement?[size];
             allowed=new bool[size,domain.States.Count];
             var slots=source.Elements.ToLookup(item=>item.cell);
+            natural=source.Elements.Where(e => e.layer == CastleLayer.Detail && e.state == CastleState.Nature)
+                .ToLookup(e => e.cell);
+            var attached=source.Elements.Where(e => e.layer == CastleLayer.Detail && !string.IsNullOrEmpty(e.hostId))
+                .Select(e => e.hostId).ToHashSet(StringComparer.Ordinal);
             var legacy=LegacyVariants(result);
             for (int i=0;i<size;i++)
             {
@@ -39,7 +44,8 @@ namespace CastlePCG.Generation
                 bool selected=request.WholeLayer || region.HasValue && cell.x>=region.Value.Min.x &&
                     cell.x<=region.Value.Max.x && cell.z>=region.Value.Min.z && cell.z<=region.Value.Max.z;
                 bool edit=selected && !source.IsProtected(cell) &&
-                    (!item.HasValue || item.Value.layer==request.Layer && !item.Value.isProtected && !(request.RespectVariantPins && item.Value.variantPinned));
+                    (!item.HasValue || item.Value.layer==request.Layer && !item.Value.isProtected && !(request.RespectVariantPins && item.Value.variantPinned) &&
+                        !(request.Procedural != null && attached.Contains(item.Value.instanceId)));
                 Work.selectedRegion[i]=edit;
                 Work.protectedCells[i]=!edit;
                 if (!edit) continue;
@@ -115,6 +121,25 @@ namespace CastlePCG.Generation
                         (e.assetId?.StartsWith("SM_Nature_Tree",StringComparison.Ordinal) ?? false)))
                     return false;
             }
+            if (request.Procedural != null)
+            {
+                if (request.Layer == CastleLayer.Upper &&
+                    (cell.y == 0 || cell.y > request.Procedural.maximumUpperLevel ||
+                     !below.Any(e => CastleContextGeometry.Supports(e, state.Module, state.Semantic.Value, catalog))))
+                    return false;
+                var pos = source.Origin + source.Grid.At(cell.x, cell.y, cell.z);
+                var bounds = CastleContextGeometry.BoundsAt(pos, state.Rotation, state.Module);
+                for (int dz = -2; dz <= 2; dz++)
+                for (int dx = -2; dx <= 2; dx++)
+                for (int y = Math.Max(0,cell.y-2); y <= cell.y; y++)
+                    foreach (var item in natural[new Vector3Int(cell.x+dx,y,cell.z+dz)])
+                        if (catalog.Find(item.assetId) is CWModule tree &&
+                            CastleContextGeometry.Intersects(bounds, CastleContextGeometry.BoundsOf(source,item,tree)))
+                            return false;
+                if (above.Any(e => catalog.Find(e.assetId) is not CWModule sibling ||
+                    (sibling.vertical.down != state.Up || sibling.vertical.down == "OPEN" &&
+                        (e.state != CastleState.Wall || state.Semantic != CastleState.Wall)))) return false;
+            }
             if (cell.y==0 && state.Down!="OPEN") return false;
             if (cell.y>0 && !below.Any(e=>CastleConnectivity.Supports(e.state) &&
                 (state.Down=="OPEN" || !string.IsNullOrEmpty(e.assetId) && catalog.Require(e.assetId).vertical.up==state.Down)))
@@ -168,6 +193,18 @@ namespace CastlePCG.Generation
 
         public bool Allows(int cell,int tile) => allowed[cell,tile];
 
+        public bool Geometry(int direction, int from, int to)
+        {
+            if (!domain.GeometryAllows(direction, from, to)) return false;
+            if (request.Procedural == null) return true;
+            var left = domain.States[from];
+            var right = domain.States[to];
+            if (left.Module == null || right.Module == null) return true;
+            var side = (CastleDirection)direction;
+            return CastleConnectivity.Port(left.Module, side, left.Rotation) ==
+                CastleConnectivity.Port(right.Module, CastleConnectivity.Opposite(side), right.Rotation);
+        }
+
         public bool Validate(CastleMapData solved,PCGAlgorithm algorithm,CastleDocumentProposal result)
         {
             int invalid=0, unobserved=0;
@@ -182,20 +219,20 @@ namespace CastlePCG.Generation
                 {
                     if(!Neighbor(i,d,out int j) || i>=j || !Work.selectedRegion[i] && !Work.selectedRegion[j]) continue;
                     int b=solved.cells[j];
-                    if(a<0 || b<0 || !domain.GeometryAllows(d,a,b)) invalid++;
+                    if(a<0 || b<0 || !Geometry(d,a,b)) invalid++;
                     else if(!domain.Learning.IsCompatible(d,a,b)) unobserved++;
                 }
             }
             result.GeometryViolations=invalid;
             result.UnobservedTransitions=unobserved;
             result.Distribution=counts;
-            if(invalid>0 || algorithm!=PCGAlgorithm.Markov && unobserved>0)
+            if(invalid>0 || algorithm!=PCGAlgorithm.Markov && unobserved>0 && !(request.Procedural != null && request.Layer == CastleLayer.Upper))
             {
                 result.Contradictions++;
                 result.diagnostics.Add($"Rejected final grid: {invalid} geometry violations, {unobserved} unobserved transitions.");
                 return false;
             }
-            if(unobserved>0) result.diagnostics.Add($"Markov relaxed {unobserved} unobserved transitions; geometry passed.");
+            if(unobserved>0) result.diagnostics.Add($"{algorithm}: {unobserved} unobserved horizontal transitions; geometry passed.");
             return true;
         }
 
